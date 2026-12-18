@@ -2,13 +2,82 @@
 
 import React, { useState, useEffect } from 'react';
 import { Container } from '@/components/layout/Container';
-import { Section } from '@/components/layout/Section';
 import { Navbar } from '@/components/layout/Navbar';
-import { Button } from '@/components/ui/Button';
-import { UpcomingEvents } from '@/components/events/UpcomingEvents';
 import { regularMeetings, projectTracks, notionHub } from '@/data/events';
-import { groupEvents } from '@/lib/eventDates';
 import { Event } from '@/types/events';
+
+import { Archivo } from 'next/font/google';
+import { ArrowDownRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { groupEvents, eventDateKey, formatEventDate } from '@/lib/eventDates';
+import { Flow } from './Flow';
+import styles from './events.module.css';
+
+const display = Archivo({ subsets: ['latin'], weight: ['800'] });
+
+// Airtable also maps unknown types to "meeting". Preserve one-off events.
+function isWeekly(event: Event) {
+  return event.type === 'meeting' &&
+    /^(?:bdaa\s+)?(?:weekly\s+)?(?:general(?: body)?|project(?: series)?) meetings?$/i.test(event.title.trim());
+}
+
+function TimelineItem({ event }: { event: Event }) {
+  const day = eventDateKey(event.date);
+  const registration = event.registrationLink?.trim();
+  return (
+    <article data-event-row="" className={styles.item}>
+      <div className={styles.date}>
+        {day ? <time dateTime={day} aria-label={formatEventDate(event.date)}>
+          <strong>{day.slice(-2)}</strong>
+          {new Date(day).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })} {day.slice(0,4)}
+        </time> : 'TBA'}
+      </div>
+      <div className={styles.info}>
+        <span className={styles.label}>{event.type.replace('-', ' ')}</span>
+        <h3>{event.title}</h3>
+        <p>{[event.time, event.location].filter(Boolean).join(' · ')}</p>
+        {event.description && <details>
+          <summary>Event details</summary>
+          <p>{event.description}</p>
+        </details>}
+        {registration && /^https?:\/\//i.test(registration) &&
+          <a href={registration} target="_blank" rel="noopener noreferrer">Register ↗</a>}
+      </div>
+    </article>
+  );
+}
+
+function Archive({ events }: { events: Event[] }) {
+  const [ref, api] = useEmblaCarousel({ align: 'start', loop: false });
+  const [enabled, setEnabled] = useState([false, false]);
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => setEnabled([api.canScrollPrev(), api.canScrollNext()]);
+    sync();
+    api.on('select', sync).on('reInit', sync);
+    return () => { api.off('select', sync).off('reInit', sync); };
+  }, [api]);
+  return (
+    <section className={styles.archive} aria-label="Past events">
+      <div className={styles.controls}>
+        <h2>Past events</h2>
+        <button aria-label="Previous past event" disabled={!enabled[0]}
+          onClick={() => api?.scrollPrev(window.matchMedia('(prefers-reduced-motion: reduce)').matches)}><ArrowLeft size={19}/></button>
+        <button aria-label="Next past event" disabled={!enabled[1]}
+          onClick={() => api?.scrollNext(window.matchMedia('(prefers-reduced-motion: reduce)').matches)}><ArrowRight size={19}/></button>
+      </div>
+      <div ref={ref} className={styles.viewport}>
+        <div className={styles.track}>
+          {events.map(event => <article key={event.id}>
+            <span className={styles.label}>{formatEventDate(event.date)}</span>
+            <h3>{event.title}</h3>
+            <p>{event.type.replace('-', ' ')}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function EventsPage() {
   const [events, setEvents] = useState<ReturnType<typeof groupEvents>>({
@@ -26,7 +95,7 @@ export default function EventsPage() {
         if (!response.ok) throw new Error('Unable to load events. Please try again.');
         const airtableEvents: Event[] = await response.json();
         if (!Array.isArray(airtableEvents)) throw new Error('Invalid events response');
-        if (!controller.signal.aborted) setEvents(groupEvents(airtableEvents, new Date()));
+        if (!controller.signal.aborted) setEvents(groupEvents(airtableEvents.filter(event => !isWeekly(event)), new Date()));
       } catch {
         if (!controller.signal.aborted) setError('Unable to load events. Please try again.');
       } finally {
@@ -44,192 +113,47 @@ export default function EventsPage() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="page-events min-h-screen w-full bg-bd-background">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-white text-black">
       <Navbar />
-      
-      {/* Hero Section */}
-      <Section padding="lg" background="default">
+      <div className={styles.page}>
+        <Flow />
         <Container>
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-black mb-6">
-              Events & Meetings
-            </h1>
-            <p className="text-lg text-black leading-relaxed mb-8">
-              Join us for weekly meetings, workshops, and special events as we explore the world of data analytics together.
-            </p>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Regular Meetings Section */}
-      <Section padding="lg" background="default">
-        <Container>
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-black mb-8 text-center">
-              Regular Meetings
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* General Meeting Card */}
-              <div className="surface-card bg-white border border-black rounded-xl p-6 shadow-sm">
-                <h3 className="text-2xl font-display font-bold text-black mb-4 text-center">
-                  General Meetings
-                </h3>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    <span className="text-black font-medium">Every {regularMeetings.general.day}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    <span className="text-black font-medium">{regularMeetings.general.time}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    {regularMeetings.general.locationUrl ? (
-                      <a 
-                        href={regularMeetings.general.locationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-black font-medium hover:text-red-600 transition-colors underline"
-                      >
-                        {regularMeetings.general.location}
-                      </a>
-                    ) : (
-                      <span className="text-black font-medium">{regularMeetings.general.location}</span>
-                    )}
-                  </div>
-                </div>
-                <p className="text-gray-700 mt-4 leading-relaxed">
-                  {regularMeetings.general.description}
-                </p>
-              </div>
-
-              {/* Project Series Card */}
-              <div className="surface-card bg-white border border-black rounded-xl p-6 shadow-sm">
-                <h3 className="text-2xl font-display font-bold text-black mb-4 text-center">
-                  Project Series
-                </h3>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <span className="text-black font-medium">Every {regularMeetings.projectSeries.day}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <span className="text-black font-medium">{regularMeetings.projectSeries.time}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    {regularMeetings.projectSeries.locationUrl ? (
-                      <a 
-                        href={regularMeetings.projectSeries.locationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-black font-medium hover:text-blue-600 transition-colors underline"
-                      >
-                        {regularMeetings.projectSeries.location}
-                      </a>
-                    ) : (
-                      <span className="text-black font-medium">{regularMeetings.projectSeries.location}</span>
-                    )}
-                  </div>
-                </div>
-                <p className="text-gray-700 mt-4 leading-relaxed">
-                  {regularMeetings.projectSeries.description}
-                </p>
-              </div>
+          <section className={styles.hero}>
+            <span className={styles.label}>BDAA / Events</span>
+            <h1 className={display.className}>What’s<br/>coming <u>up.</u></h1>
+            <p>Workshops, conversations, and connections for Ohio State’s data community.</p>
+            <a href="#weekly">See what’s next <ArrowDownRight size={18}/></a>
+          </section>
+          <section className={styles.weekly} id="weekly">
+            <h2>Weekly meetings</h2>
+            <div>
+              <article><h3>General meeting</h3>Every {regularMeetings.general.day}</article>
+              <article><h3>Project meeting</h3>Every {regularMeetings.projectSeries.day}</article>
             </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Upcoming Events Section */}
-      <Section padding="lg" background="default">
-        <Container>
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-black mb-8 text-center">
-              Upcoming Events
-            </h2>
-            
-            {loading && (
-              <div className="text-center py-12" role="status">
-                <p className="text-lg text-gray-600">Loading events...</p>
-              </div>
-            )}
-            
-            {error && (
-              <div className="text-center py-12">
-                <p role="alert" className="text-lg text-red-600 mb-2">{error}</p>
-                <button onClick={retry} className="text-black underline font-semibold">Try again</button>
-              </div>
-            )}
-            
-            {!loading && !error && <UpcomingEvents events={events.upcoming} />}
-          </div>
-        </Container>
-      </Section>
-
-      {!loading && !error && events.undated.length > 0 && (
-        <Section padding="lg" background="default">
-          <Container>
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-display font-bold text-black mb-8 text-center">Dates to Be Announced</h2>
-              <UpcomingEvents events={events.undated} />
+          </section>
+          <section className={styles.schedule}>
+            <h2>Special events</h2>
+            <div>
+              {loading && <p role="status">Loading events…</p>}
+              {error && <p role="alert">{error} <button onClick={retry}>Retry</button></p>}
+              {!loading && !error && <>
+                {!events.upcoming.length && <p>No upcoming events scheduled.</p>}
+                {events.upcoming.map(event => <TimelineItem key={event.id} event={event}/>)}
+                {!!events.undated.length && <h3>Dates to be announced</h3>}
+                {events.undated.map(event => <TimelineItem key={event.id} event={event}/>)}
+              </>}
             </div>
-          </Container>
-        </Section>
-      )}
-
-      {!loading && !error && events.past.length > 0 && (
-        <Section padding="lg" background="default">
-          <Container>
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-display font-bold text-black mb-8 text-center">Past Events</h2>
-              <UpcomingEvents events={events.past} isPast />
-            </div>
-          </Container>
-        </Section>
-      )}
-
-      {/* Project Series Archive Section */}
-      <Section padding="lg" background="alt">
-        <Container>
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-black mb-6">
-              Project Series Archive
-            </h2>
-
-            <p className="text-lg text-black leading-relaxed mb-8">
-              Explore our comprehensive collection of past project series, including student projects, 
-              lecture materials, and resources from previous semesters.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              {projectTracks.map((track) => (
-                <div key={track.id} className="surface-card bg-white border border-black rounded-xl p-6">
-                  <div className="text-center mb-3">
-                    <h3 className="text-xl font-display font-bold text-black">
-                      {track.name}
-                    </h3>
-                  </div>
-                  <p className="text-gray-700 text-sm">
-                    {track.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-            
-            {/* CTA Button for Notion Hub */}
-            <Button
-              label={notionHub.title}
-              color="var(--highlight)"
-              showArrow={false}
-              href={notionHub.url}
-            />
-          </div>
+          </section>
+          {!!events.past.length && <Archive events={events.past}/>}
+          <details className={styles.resources}>
+            <summary>Project series archive</summary>
+            {projectTracks.map(track => <article key={track.id}>
+              <h3>{track.name}</h3><p>{track.description}</p>
+            </article>)}
+            <a href={notionHub.url}>{notionHub.title} ↗</a>
+          </details>
         </Container>
-      </Section>
+      </div>
     </main>
   );
 }
