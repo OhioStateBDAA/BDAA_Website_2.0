@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useId } from 'react'
 import Image from 'next/image'
-import { X, ExternalLink, Mail } from 'lucide-react'
+import { X, Linkedin, Mail } from 'lucide-react'
 import { TeamMember as TeamMemberType } from '@/types/events'
 
 interface TeamMemberModalProps {
@@ -107,6 +107,13 @@ export function TeamMemberModal({ member, isOpen, onClose }: TeamMemberModalProp
             </div>
           </div>
 
+          {member.bio && (
+            <div className="mb-4">
+              <h3 className="text-sm font-primary font-bold text-black mb-2">About</h3>
+              <p className="text-sm font-primary text-black leading-relaxed whitespace-pre-line">{member.bio}</p>
+            </div>
+          )}
+
           {/* Work Experience */}
           {member.work_experience && member.work_experience !== 'N/A' && (
             <div className="mb-4">
@@ -137,7 +144,7 @@ export function TeamMemberModal({ member, isOpen, onClose }: TeamMemberModalProp
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 bg-[var(--highlight)] text-white px-4 py-2 rounded-lg hover:opacity-90 transition-opacity text-sm font-primary font-bold"
                 >
-                  <ExternalLink className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4" />
                   LinkedIn
                 </a>
               )}

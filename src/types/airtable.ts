@@ -46,6 +46,7 @@ export const OFFICER_FIELD_MAP = {
   minor: ['Minor'],
   workExperience: ['Work Experience'],
   funFact: ['Fun Fact'],
+  bio: ['Bio', 'Description', 'About'],
   email: ['Email'],
   year: ['Year'],
   semester: ['Semester'],

@@ -1,10 +1,39 @@
 'use client';
 import { socialLinks } from '@/data/socialLinks';
+import { notionHub } from '@/data/events';
 import React from 'react';
 import { Container } from './Container';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'About us', href: '/about' },
+      { label: 'Project series', href: '/projects' },
+      { label: 'Events', href: '/events' },
+      { label: 'Blog', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Get involved',
+    links: [
+      { label: 'Join the GroupMe', href: socialLinks.groupMe },
+      { label: 'Project Hub', href: notionHub.url },
+      { label: 'Become a partner', href: '/partners#sponsorship-application' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/big-data-analytics-association/' },
+      { label: 'Instagram', href: socialLinks.instagram },
+      { label: 'Email us', href: 'mailto:info@bdaa-osu.edu' },
+    ],
+  },
+];
 
 interface FooterProps {
   currentYear: number;
@@ -62,9 +91,14 @@ export function Footer({ currentYear }: FooterProps) {
                 href="/partners#sponsorship-application"
                 className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A3191F]/30 hover:shadow-lg"
               >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  Become a partner
-                </h3>
+                <div>
+                  <h3 className="mb-2 text-lg font-semibold tracking-tight">
+                    Become a partner
+                  </h3>
+                  <p className="text-[13px] leading-relaxed text-gray-600">
+                    Sponsor BDAA, host a tech talk, or bring a dataset for our project teams.
+                  </p>
+                </div>
 
                 <ArrowRight className="h-5 w-5 self-end text-[#A3191F] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -74,9 +108,14 @@ export function Footer({ currentYear }: FooterProps) {
                 href="/events"
                 className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A3191F]/30 hover:shadow-lg"
               >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  Join an event
-                </h3>
+                <div>
+                  <h3 className="mb-2 text-lg font-semibold tracking-tight">
+                    Join an event
+                  </h3>
+                  <p className="text-[13px] leading-relaxed text-gray-600">
+                    See weekly meetings, workshops and special events.
+                  </p>
+                </div>
 
                 <ArrowRight className="h-5 w-5 self-end text-[#A3191F] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -117,67 +156,32 @@ export function Footer({ currentYear }: FooterProps) {
       {/* FOOTER NAVIGATION */}
       <div className="border-t border-black/[0.07]">
         <Container>
-          <div className="mx-auto max-w-7xl flex flex-col items-center py-8">
-
-            {/* CENTERED LOGO */}
-            <div className="relative mb-3 h-14 w-36">
-              <Image
-                src="/BDAALogo.png"
-                alt="BDAA Logo"
-                sizes="144px"
-                fill
-                className="object-contain"
-              />
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 py-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+            <div className="col-span-2 md:col-span-1">
+              <div className="relative mb-3 h-14 w-36">
+                <Image src="/BDAALogo.png" alt="BDAA Logo" sizes="144px" fill className="object-contain object-left" />
+              </div>
+              <p className="max-w-[260px] text-sm text-gray-600">
+                The Big Data and Analytics Association at The Ohio State University.
+              </p>
             </div>
-
-            {/* EMAIL */}
-            <a
-              href="mailto:info@bdaa-osu.edu"
-              className="mb-6 text-sm text-gray-500 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-[#A3191F]"
-            >
-              info@bdaa-osu.edu
-            </a>
-
-            {/* HORIZONTAL LINKS */}
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
-            >
-              {[
-                { label: 'Meet BDAA', href: '/about' },
-                { label: 'Events', href: '/events' },
-                { label: 'Blog', href: '/blog' },
-                { label: 'Partnerships', href: '/partners' },
-                { label: 'GroupMe', href: socialLinks.groupMe },
-                {
-                  label: 'LinkedIn',
-                  href: 'https://www.linkedin.com/company/big-data-analytics-association/'
-                },
-                {
-                  label: 'Instagram',
-                  href: 'https://www.instagram.com/bdaaosu/'
-                }
-              ].map((link, index) => (
-                <React.Fragment key={link.label}>
-                  {index > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="text-gray-300 select-none"
-                    >
-                      |
-                    </span>
-                  )}
-
-                  <Link
-                    href={link.href}
-                    className="text-sm font-medium text-gray-500 transition-colors duration-200 hover:text-[#A3191F]"
-                  >
-                    {link.label}
-                  </Link>
-                </React.Fragment>
-              ))}
-            </nav>
-
+            {columns.map(column => (
+              <nav key={column.title} aria-label={column.title}>
+                <h3 className="mb-2 text-sm font-semibold">{column.title}</h3>
+                <ul>
+                  {column.links.map(link => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="inline-block py-1.5 text-sm text-gray-600 transition-colors duration-200 hover:text-[#A3191F]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </Container>
       </div>

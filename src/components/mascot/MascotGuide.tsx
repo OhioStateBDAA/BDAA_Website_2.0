@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowUpRight, Bot, ChevronRight, Pause, Play, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notionHub } from '@/data/events';
 import { socialLinks } from '@/data/socialLinks';
 import type { createMascotScene } from './mascotScene';
 import styles from './MascotGuide.module.css';
@@ -28,8 +27,8 @@ const highlights = [
     description: 'Hands-on workshops where you build portfolio projects using real datasets. Develop practical skills in Python, R, SQL, and visualization tools while creating work to showcase to potential employers.',
     image: '/img/events/gala.JPG',
     alt: 'BDAA project presentations at the research gala',
-    link: notionHub.url,
-    action: 'Open the Project Hub',
+    link: '/projects',
+    action: 'Explore the tracks',
     cue: 'Browse projects',
   },
   {
@@ -76,6 +75,8 @@ export function MascotGuide() {
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState(0);
   const host = useRef<HTMLSpanElement>(null);
+  const guide = useRef<HTMLDivElement>(null);
+  const position = useRef({ x: 0, direction: 1 });
   const launcher = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const scene = useRef<Awaited<ReturnType<typeof createMascotScene>> | null>(null);
@@ -100,7 +101,46 @@ export function MascotGuide() {
 
   useEffect(() => {
     if (hidden || !ready) return;
-    scene.current?.setMotion(engaged && !still && !open ? 'Wave' : 'Idle', 0, 1, !still && !open);
+    if (still || engaged || open) {
+      scene.current?.setMotion(engaged && !still && !open ? 'Wave' : 'Idle', 0, 1, !still && !open);
+      return;
+    }
+    // Walk back and forth along the runway, waving at each end.
+    const element = guide.current;
+    const lane = element?.closest<HTMLElement>('[data-mascot-lane]');
+    if (!element || !lane) return;
+    const speed = 70;
+    const walker = position.current;
+    let frame = 0;
+    let previous = 0;
+    let rest = 0;
+    const walk = () => scene.current?.setMotion('Run', speed, walker.direction);
+    const step = (time: number) => {
+      const seconds = previous ? Math.min((time - previous) / 1000, .05) : 0;
+      previous = time;
+      if (rest > 0) {
+        rest -= seconds;
+        if (rest <= 0) walk();
+      } else {
+        const end = Math.max(0, lane.clientWidth - element.offsetWidth - 40);
+        walker.x = Math.max(0, Math.min(end, walker.x + walker.direction * speed * seconds));
+        element.style.transform = `translateX(${walker.x}px)`;
+        if ((walker.direction > 0 && walker.x >= end) || (walker.direction < 0 && walker.x <= 0)) {
+          walker.direction *= -1;
+          rest = 2.4;
+          scene.current?.setMotion('Wave');
+        }
+      }
+      frame = requestAnimationFrame(step);
+    };
+    // Only walk while the runway is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (entry.isIntersecting) { if (rest <= 0) walk(); frame = requestAnimationFrame(step); }
+    });
+    observer.observe(lane);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
   }, [hidden, still, engaged, open, ready]);
 
   useEffect(() => {
@@ -119,7 +159,7 @@ export function MascotGuide() {
       {hidden ? (
         <button className={styles.restore} onClick={() => { setReady(false); setHidden(false); }} aria-label="Show BDAA mascot guide"><Bot size={18} /> Show guide</button>
       ) : (
-        <div className={styles.dockedGuide}>
+        <div ref={guide} className={styles.dockedGuide}>
           <button ref={launcher} className={styles.launcher} aria-label="Explore BDAA with our mascot" aria-haspopup="dialog"
             onClick={() => { setOpen(true); }}
             onPointerEnter={() => { setEngaged(true); }}
