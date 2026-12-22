@@ -9,7 +9,7 @@ currently points to the events page; replace that destination when an official
 current hackathon page is available. Avoid adding unconfirmed dates or signups.
 
 The homepage guide stays in its inline dock between the photo gallery and Data I/O
-on all screen sizes. It walks back and forth along that dock's runway while the runway is on screen.
+on all screen sizes, just above the alumni section on the homepage. It walks back and forth along that dock's runway while the runway is on screen.
 Hovering or keyboard focusing the robot stops it and plays a wave; clicking opens the
 highlight cards. Pause and hide preferences persist in local storage. The modal
 supports Escape, focus containment and restoration. A robot icon keeps the guide

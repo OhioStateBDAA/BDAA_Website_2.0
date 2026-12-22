@@ -54,7 +54,7 @@ const strip = [...SPONSORS, ...SPONSORS]
 export function SponsorsCarousel() {
   return (
     <section className={styles.sponsors} aria-labelledby="sponsors-title">
-      <h2 id="sponsors-title">Our sponsors and partners</h2>
+      <h2 id="sponsors-title">Sponsors/Partners</h2>
       <MovingStrip speed={38} gap={72}>
         {strip.map((sponsor, i) => (
           <a key={i} href={sponsor.website} target="_blank" rel="noopener noreferrer"
