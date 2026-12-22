@@ -1,0 +1,6 @@
+.stage { position: relative; aspect-ratio: 4 / 3; width: 100%; container-type: inline-size; }
+.mark { position: absolute; transition: left 900ms cubic-bezier(.3,1.25,.4,1), top 900ms cubic-bezier(.3,1.25,.4,1), width 700ms ease, height 700ms ease, border-radius 600ms, background-color 600ms, opacity 400ms, transform 900ms cubic-bezier(.3,1.25,.4,1), outline-color 300ms; }
+.note, .big { position: absolute; z-index: 50; font-weight: 650; font-size: clamp(11px, 2.9cqw, 17px); line-height: 1.2; white-space: nowrap; animation: show 500ms 650ms both; }
+.big { transform: translate(-50%,-50%); }
+@keyframes show { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } .note, .big { animation: none; } }

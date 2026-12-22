@@ -41,7 +41,7 @@
   --shadow: rgba(31, 36, 33, 0.1);
 
   --font-primary: Arial, sans-serif;
-  --font-display: 'Courier Prime', 'Courier', monospace;
+  --font-display: 'Archivo', Arial, sans-serif;
 
   /* Hero Section Heights */
   --hero-card-height: 400px;
@@ -132,7 +132,7 @@ body {
   /* 18px - bigger text */
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .navbar-links {
     display: flex;
   }
@@ -419,7 +419,7 @@ footer h2 { font-size: clamp(28px,3vw,36px); line-height: 1.25; }
 /* Animated tagline */
 .tagline-word {
   display: inline-block;
-  margin-right: 0.25em;
+  margin-right: 0.24em;
   opacity: 0;
   transform: translateY(0.5em);
   animation: tagline-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
@@ -440,18 +440,5 @@ footer h2 { font-size: clamp(28px,3vw,36px); line-height: 1.25; }
   }
 }
 
-/* Hero photo ribbon */
-@keyframes ribbon-scroll {
-  to { transform: translateX(-50%); }
-}
-.ribbon-track {
-  animation: ribbon-scroll 80s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-track { animation: none; }
-}
-
-/* Five links need tighter spacing on small laptops and tablets */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .navbar-links { gap: 16px; }
-}
+/* Headings share the display face */
+h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; word-spacing: .1em; }

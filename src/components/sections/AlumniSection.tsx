@@ -1,28 +1,30 @@
-import React from 'react';
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
 import { Container } from '../layout/Container';
-import { Section } from '../layout/Section';
-import { AnimatedCompanyGrid } from '../cards/AnimatedCompanyGrid';
-import styles from './HomeEditorial.module.css';
+import { MovingStrip } from '../motion/MovingStrip';
+import { companies } from '@/data/companies';
+import styles from './home.module.css';
+
+function Company({ name, logo }: { name: string; logo: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={styles.company}>
+      {!failed && <Image src={logo} alt="" width={44} height={44} unoptimized onError={() => setFailed(true)} />}
+      <span>{name}</span>
+    </div>
+  );
+}
+
+const half = Math.ceil(companies.length / 2);
 
 export function AlumniSection() {
   return (
-    <Section padding="lg" className={styles.alumniSection} id="alumni">
-      <Container>
-        {/* Header Section */}
-        <div className="mb-6">
-          <h2 className="font-display text-3xl lg:text-4xl font-bold text-white leading-tight mb-3">
-            Where our alumni work
-          </h2>
-          <p className="text-base text-white/90 leading-relaxed mb-4">
-            We focus on professional development through our alumni network. Our graduates work across data science, machine learning, software engineering, and product management at top companies. This network becomes your pathway to explore and grow in these spaces.
-          </p>
-        </div>
-
-        {/* Animated Company Grid */}
-        <div className="mt-6">
-          <AnimatedCompanyGrid />
-        </div>
-      </Container>
-    </Section>
+    <section className={styles.alumni} id="alumni">
+      <Container><h2 className={styles.title}>Where our alumni work</h2></Container>
+      <MovingStrip speed={42} gap={14}>{companies.slice(0, half).map(c => <Company key={c.name} {...c} />)}</MovingStrip>
+      <MovingStrip speed={-42} gap={14}>{companies.slice(half).map(c => <Company key={c.name} {...c} />)}</MovingStrip>
+    </section>
   );
 }

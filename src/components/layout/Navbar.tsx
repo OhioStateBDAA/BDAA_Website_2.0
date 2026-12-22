@@ -12,6 +12,7 @@ const links = [
   { href: '/about', label: 'About Us' },
   { href: '/projects', label: 'Projects' },
   { href: '/events', label: 'Events' },
+  { href: '/data-io', label: 'Data I/O' },
   { href: '/partners', label: 'Partners' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -59,7 +60,7 @@ export function Navbar() {
             </Link>
           ))}
         </div>
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href={JOIN_URL}
             target="_blank"
@@ -73,7 +74,7 @@ export function Navbar() {
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black px-3 font-semibold text-black md:hidden focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black px-3 font-semibold text-black lg:hidden focus-visible:outline-2 focus-visible:outline-offset-4"
           aria-expanded={isOpen}
           aria-controls={menuId}
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -83,7 +84,7 @@ export function Navbar() {
           Menu
         </button>
 
-        <div id={menuId} hidden={!isOpen} className="w-full border-t border-gray-200 pt-2 md:hidden">
+        <div id={menuId} hidden={!isOpen} className="w-full border-t border-gray-200 pt-2 lg:hidden">
           {links.map(link => (
             <Link
               key={link.href}

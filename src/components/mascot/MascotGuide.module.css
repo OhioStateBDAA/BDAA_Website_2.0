@@ -25,7 +25,7 @@
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #f0ebe2; margin-bottom: 24px; }
 .tabs button { flex: 1; border-radius: 7px; min-height: 36px; font-size: 11px; color: #675751; cursor: pointer; }
 .tabs button[aria-pressed=true] { background: white; color: #81271f; font-weight: 700; box-shadow: 0 2px 5px #00000009; }
-.content h2 { font: 700 29px/1.1 var(--font-display),monospace; letter-spacing: -1.2px; margin: 0 0 13px; }
+.content h2 { font: 700 29px/1.1 var(--font-display); letter-spacing: -1.2px; margin: 0 0 13px; }
 .content p { font-size: 13px; line-height: 1.75; color: #65554f; margin-bottom: 19px; }
 .cta { display: flex; align-items: center; justify-content: space-between; background: #83291f; color: white; padding: 15px 18px; border-radius: 12px; font-size: 12px; font-weight: 700; }
 .cta:hover { background: #632019; }

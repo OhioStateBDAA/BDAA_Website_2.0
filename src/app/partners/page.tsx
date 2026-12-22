@@ -259,28 +259,6 @@ export default function PartnersPage() {
         </Container>
       </Section>
 
-      <Section padding="lg" background="default">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-display font-bold text-black mb-6">Want more information?</h2>
-            </div>
-            <div className="bg-[var(--background-white)] p-4 rounded-xl border border-[var(--border-black)]">
-              <a className="inline-flex min-h-11 items-center text-[var(--highlight)] underline mb-3" href="/FILE_7307.pdf" target="_blank" rel="noopener noreferrer">BDAA sponsorship information (PDF)</a>
-              <iframe
-                title="BDAA sponsorship information"
-                loading="lazy"
-                src="/FILE_7307.pdf"
-                width="100%"
-                height="800px"
-                className="rounded-lg h-[65vh] max-h-[680px]"
-              >
-              </iframe>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* Sponsorship Application Form */}
       <Section padding="lg" background="default" id="sponsorship-application">
         <Container>
