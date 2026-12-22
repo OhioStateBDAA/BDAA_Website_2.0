@@ -10,7 +10,8 @@
     "lint": "eslint . --max-warnings=0",
     "test:security": "node --test tests/api-surface.test.mjs",
     "test:events": "node --test tests/events.test.mjs",
-    "test:mascot": "node --test tests/mascot.test.mjs"
+    "test:mascot": "node --test tests/mascot.test.mjs",
+    "test:lab": "node --test tests/track-lab.test.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

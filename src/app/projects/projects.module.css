@@ -1,0 +1,46 @@
+.hero { padding: clamp(48px,6vw,80px) 0 40px; max-width: 760px; }
+.hero h1 { font-size: clamp(40px,6.4vw,76px); line-height: 1; letter-spacing: -.03em; color: #000; }
+.hero p { margin-top: 22px; font-size: 18px; max-width: 560px; }
+.tabs { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid #ddd6cb; }
+.tabs button { padding: 16px 12px 16px 0; text-align: left; font-size: 16px; font-weight: 650; color: #5b5650; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; }
+.tabs button:hover { color: #000; }
+.tabs button[aria-selected=true] { color: var(--highlight); border-color: var(--highlight); }
+.panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.7fr); gap: clamp(28px,5vw,72px); padding: 40px 0 72px; align-items: start; }
+.about h2 { font-size: clamp(26px,3vw,36px); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; color: #000; }
+.about p { margin-top: 14px; }
+.about .try { color: #000; font-weight: 600; margin-top: 24px; }
+.lab { background: #fff; border: 1px solid #ddd6cb; border-radius: 16px; padding: clamp(16px,2.4vw,28px); }
+.plot { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.plot.clickable { cursor: crosshair; }
+.plot text { font-size: 13px; fill: #5b5650; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.controls button, .choices button { min-height: 44px; padding: 8px 16px; border: 1px solid #cfc7bb; border-radius: 10px; font-size: 14px; font-weight: 600; background: #fff; color: #000; cursor: pointer; }
+.controls button:hover, .choices button:hover { border-color: var(--highlight); }
+.controls .main { background: var(--highlight); border-color: var(--highlight); color: #fff; }
+.controls label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.controls select { min-height: 44px; border: 1px solid #cfc7bb; border-radius: 10px; padding: 0 10px; background: #fff; }
+.readout { margin-top: 14px; font-size: 15px; color: #000; font-variant-numeric: tabular-nums; }
+.lab textarea { width: 100%; min-height: 96px; padding: 12px; border: 1px solid #cfc7bb; border-radius: 10px; font-size: 16px; line-height: 1.5; }
+.lab .fieldLabel { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #000; }
+.sentence { margin: 20px 0 14px; font-size: 20px; line-height: 1.5; color: #000; min-height: 30px; }
+.sentence b { color: var(--highlight); }
+.choices { display: grid; gap: 8px; }
+.choices button { display: grid; grid-template-columns: 110px 1fr 48px; align-items: center; gap: 12px; text-align: left; padding: 6px 12px; }
+.bar { height: 14px; border-radius: 0 4px 4px 0; background: var(--highlight); display: block; min-width: 3px; }
+.choices .chance { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.matrix { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 28px; }
+.feature { padding: 12px 0; border-bottom: 1px solid #eee8de; }
+.feature strong { display: block; font-size: 15px; color: #000; }
+.feature label { display: grid; grid-template-columns: 52px 1fr 20px; align-items: center; gap: 10px; font-size: 13px; min-height: 30px; }
+.feature input { width: 100%; accent-color: var(--highlight); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: #861B21; color: #fff; border-radius: 20px; padding: clamp(28px,4vw,48px); margin-bottom: 72px; }
+.cta h2 { font-size: clamp(24px,3vw,34px); font-weight: 750; letter-spacing: -.03em; line-height: 1.15; }
+.cta p { margin-top: 8px; color: #ffffffd9; }
+.cta div:last-child { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta a { display: inline-flex; min-height: 46px; align-items: center; padding: 0 20px; border-radius: 10px; font-weight: 650; background: #fff; color: #861B21; }
+.cta a + a { background: transparent; color: #fff; border: 1px solid #ffffff80; }
+@media (max-width: 820px) {
+  .tabs { grid-template-columns: 1fr 1fr; }
+  .panel, .matrix { grid-template-columns: minmax(0,1fr); }
+  .choices button { grid-template-columns: 84px 1fr 44px; }
+}
