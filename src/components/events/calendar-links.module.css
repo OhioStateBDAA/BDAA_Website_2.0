@@ -1,0 +1,2 @@
+.links { margin-top: 20px; font-size: 16px; line-height: 1.6; color: #3d4047; }
+.links a { color: var(--highlight); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }

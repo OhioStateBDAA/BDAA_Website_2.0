@@ -9,17 +9,13 @@ import { Event } from '@/types/events';
 import { Archivo } from 'next/font/google';
 import { ArrowDownRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { groupEvents, eventDateKey, formatEventDate } from '@/lib/eventDates';
+import { eventDateKey, formatEventDate } from '@/lib/eventDates';
+import { prepareEvents, type GroupedEvents } from '@/lib/eventList';
+import { CalendarLinks, addToCalendarUrl } from '@/components/events/CalendarLinks';
 import { Flow } from './Flow';
 import styles from './events.module.css';
 
 const display = Archivo({ subsets: ['latin'], weight: ['800'] });
-
-// Airtable also maps unknown types to "meeting". Preserve one-off events.
-function isWeekly(event: Event) {
-  return event.type === 'meeting' &&
-    /^(?:bdaa\s+)?(?:weekly\s+)?(?:general(?: body)?|project(?: series)?) meetings?$/i.test(event.title.trim());
-}
 
 function TimelineItem({ event }: { event: Event }) {
   const day = eventDateKey(event.date);
@@ -42,6 +38,7 @@ function TimelineItem({ event }: { event: Event }) {
         </details>}
         {registration && /^https?:\/\//i.test(registration) &&
           <a href={registration} target="_blank" rel="noopener noreferrer">Register ↗</a>}
+        {day && <p><a href={addToCalendarUrl(event.id)}>Add to calendar</a></p>}
       </div>
     </article>
   );
@@ -80,7 +77,7 @@ function Archive({ events }: { events: Event[] }) {
 }
 
 export default function EventsPage() {
-  const [events, setEvents] = useState<ReturnType<typeof groupEvents>>({
+  const [events, setEvents] = useState<GroupedEvents>({
     upcoming: [], past: [], undated: [],
   });
   const [loading, setLoading] = useState(true);
@@ -95,7 +92,7 @@ export default function EventsPage() {
         if (!response.ok) throw new Error('Unable to load events. Please try again.');
         const airtableEvents: Event[] = await response.json();
         if (!Array.isArray(airtableEvents)) throw new Error('Invalid events response');
-        if (!controller.signal.aborted) setEvents(groupEvents(airtableEvents.filter(event => !isWeekly(event)), new Date()));
+        if (!controller.signal.aborted) setEvents(prepareEvents(airtableEvents, new Date()));
       } catch {
         if (!controller.signal.aborted) setError('Unable to load events. Please try again.');
       } finally {
@@ -141,6 +138,7 @@ export default function EventsPage() {
                 {events.upcoming.map(event => <TimelineItem key={event.id} event={event}/>)}
                 {!!events.undated.length && <h3>Dates to be announced</h3>}
                 {events.undated.map(event => <TimelineItem key={event.id} event={event}/>)}
+                <CalendarLinks/>
               </>}
             </div>
           </section>

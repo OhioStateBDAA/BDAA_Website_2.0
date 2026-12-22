@@ -63,3 +63,12 @@
   .path li::before { left: -34px; }
 }
 @media (prefers-reduced-motion: reduce) { .path li > * { opacity: 1 !important; } }
+
+.join { padding: clamp(56px,7vw,100px) 0; }
+.join h2 { font: 800 clamp(34px,4.2vw,56px)/1 var(--font-display); letter-spacing: -.035em; color: #000; }
+.join dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; margin-top: 36px; }
+.join dl div { border-top: 2px solid #000; padding-top: 16px; }
+.join dt { font: 800 24px/1.1 var(--font-display); letter-spacing: -.02em; color: #000; }
+.join dd { margin-top: 8px; font-size: 17px; line-height: 1.5; color: #33363c; }
+.join a { color: var(--highlight); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) { .join dl { grid-template-columns: minmax(0,1fr); gap: 24px; } }

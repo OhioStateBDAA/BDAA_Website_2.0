@@ -24,7 +24,11 @@
 .actions a + a { background: #fff; color: var(--red); }
 
 .about { padding: clamp(80px,12vw,180px) 0 0; }
-.about p { font: 800 clamp(36px,6.2vw,92px)/1 var(--font-display); letter-spacing: -.04em; max-width: 13em; }
+.about p { font: 800 clamp(30px,4.4vw,64px)/1.08 var(--font-display); letter-spacing: -.035em; max-width: 18em; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 28px; margin-top: clamp(40px,5vw,72px); }
+.facts div { border-top: 2px solid #000; padding-top: 14px; }
+.facts dt { font-weight: 700; font-size: 17px; }
+.facts dd { margin-top: 4px; font-size: 17px; line-height: 1.45; color: #33363c; }
 .photos { margin-top: clamp(56px,8vw,110px); }
 .photos img { height: clamp(220px,30vw,430px); width: auto; border-radius: 16px; }
 
@@ -96,6 +100,7 @@
   .io { align-self: flex-end; margin-right: 2vw; }
   .pitch { margin-top: 28px; max-width: 54%; }
   .actions { flex-direction: column; align-items: flex-start; }
+  .actions a { padding: 0 16px; font-size: 16px; white-space: nowrap; }
   .tracks { flex-direction: column; }
   .tracks article:first-of-type { clip-path: polygon(0 0,100% 0,100% calc(100% - 50px),0 100%); margin: 0 0 -50px; padding: 72px 24px 90px; }
   .tracks article:last-of-type { padding: 110px 24px 64px; }
@@ -133,6 +138,7 @@
 .buttons .back:hover { background: #f3f5fa; }
 @media (max-width: 820px) {
   .options { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
 }
 .tally { width: 100%; height: 760px; border: 0; }
 .form p a { text-decoration: underline; color: var(--highlight); }

@@ -2,6 +2,9 @@
 export interface TrackStep { when: string; title: string; text: string; handIn?: string; scene: 0 | 1 | 2 | 3 | 4 }
 export interface Track { id: string; name: string; short: string; level: string; team?: string; finish: string; tools: string; steps: TrackStep[] }
 
+// Paste the application link here when signups open (for example a tally.so form).
+export const applicationUrl: string | null = null;
+
 export const tracks: Track[] = [
   {
     id: 'data-science', name: 'Data Science & Analytics',

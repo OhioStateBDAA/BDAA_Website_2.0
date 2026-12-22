@@ -33,13 +33,8 @@ const MEDIUM_USERNAME = 'ohiostatebdaa';
 
 // Metadata for SEO
 export const metadata: Metadata = {
-  title: 'Blog | BDAA',
-  description: 'Latest articles and insights from BDAA Medium blog',
-  openGraph: {
-    title: 'Blog',
-    description: 'Latest articles and insights from BDAA Medium blog',
-    type: 'website',
-  },
+  title: 'Blog',
+  description: 'Articles written by BDAA members.',
 };
 
 // Data fetching function with better error handling

@@ -19,8 +19,8 @@ export function Scoring() {
   return (
     <div ref={box} className={styles.scoring} data-seen={seen}>
       <div>
-        <h3>Judge your own idea</h3>
-        <p>Judges score seven things, up to five points each. Click the blocks to see where your idea stands.</p>
+        <h3>How projects are judged</h3>
+        <p>Judges score seven categories, up to five points each. Select the blocks to try the scorecard.</p>
         <p className={styles.total} aria-live="polite"><strong>{total}</strong> out of 35</p>
       </div>
       <div className={styles.meters}>
