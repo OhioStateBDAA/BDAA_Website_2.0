@@ -37,7 +37,7 @@ const eventImages: EventImage[] = [
   {
     id: 2,
     title: "BDAA Research Gala",
-    description: "Members spent the semester working on innovative data science projects and presented their work infront of industry professionals.",
+    description: "Members spent the semester working on innovative data science projects and presented their work in front of industry professionals.",
     imageUrl: "/img/events/gala.JPG", // Replace with actual image path
     date: "April 20, 2025",
     location: "Student Union"

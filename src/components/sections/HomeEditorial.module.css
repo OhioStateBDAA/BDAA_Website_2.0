@@ -15,7 +15,7 @@
 .pair { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
 .pair > div { position: relative; overflow: hidden; border-radius: 12px; }
 .collage img { object-fit: cover; }
-.gallerySection, .alumniSection { background: #990000; }
+.gallerySection, .alumniSection { background: #861B21; }
 .gallerySection { margin-block: 32px 12px; scroll-margin-top: 20px; }
 .gallery { max-width: 1200px; margin: auto; }
 .galleryHeading { display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); margin-bottom: 36px; }
