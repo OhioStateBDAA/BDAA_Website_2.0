@@ -12,6 +12,7 @@ import { socialLinks } from '../../data/socialLinks';
 const links = [
   { href: '/about', label: 'About Us' },
   { href: '/partners', label: 'Partners' },
+  { href: '/data-io', label: 'Data I/O' },
   { href: '/blog', label: 'Blog' },
   { href: '/events', label: 'All Events' },
 ];
@@ -53,7 +54,7 @@ export function Navbar() {
         </Link>
 
         <div className="navbar-links">
-          {links.slice(0, 3).map(link => (
+          {links.slice(0, 4).map(link => (
             <Link key={link.href} href={link.href} className="hover:underline" aria-current={pathname === link.href ? 'page' : undefined}>
               {link.label}
             </Link>

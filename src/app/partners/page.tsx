@@ -27,19 +27,19 @@ const eventImages: EventImage[] = [
   {
     id: 1,
     title: "Data I/O",
-    description: "Our one-day hackathon. More than 100 students came in 2025 to work on real data.",
+    description: "Our annual one-day hackathon. The 2026 event had more than 270 registrations and 45 projects.",
     imageUrl: "/img/events/dataio.JPG"
   },
   {
     id: 2,
     title: "Research Gala",
-    description: "Members present the projects they spent all semester building, in front of people from the industry.",
+    description: "Members present their semester projects to industry professionals.",
     imageUrl: "/img/events/gala.JPG"
   },
   {
     id: 3,
     title: "Tech talks",
-    description: "Professionals share what the work is really like. Bank of America came in 2025.",
+    description: "Companies speak at our weekly meetings. Huntington, Fifth Third and Union Home Mortgage joined us in fall 2026.",
     imageUrl: "/img/events/BOA.JPG"
   },
 
@@ -124,10 +124,10 @@ export default function PartnersPage() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-display font-bold text-black mb-6">
-                Let’s work together
+                Contact us
               </h2>
               <p className="text-lg text-black leading-relaxed">
-                {emailConfigured ? 'Fill out the form and we’ll get back to you.' : 'Email us and tell us what you have in mind.'}
+                {emailConfigured ? 'Fill out the form and we’ll get back to you.' : 'Tell us about your company and how you would like to work with BDAA.'}
               </p>
             </div>
 
@@ -155,8 +155,8 @@ export default function PartnersPage() {
             </AnimatePresence>
 
             {!emailConfigured && (
-              <p className="surface-card rounded-xl bg-white p-6 text-black">
-                To discuss a partnership, email <a className="underline font-semibold" href="mailto:info@bdaa-osu.edu">info@bdaa-osu.edu</a>.
+              <p className="text-center">
+                <a className="inline-flex min-h-[54px] items-center rounded-xl bg-[var(--highlight)] px-7 text-[17px] font-semibold text-white" href="mailto:info@bdaa-osu.edu?subject=Partnering%20with%20BDAA">Email info@bdaa-osu.edu</a>
               </p>
             )}
             {emailConfigured && <form onSubmit={handleSubmit} className="surface-card bg-[var(--background-white)] text-black p-8 rounded-xl border border-[var(--border-black)]">

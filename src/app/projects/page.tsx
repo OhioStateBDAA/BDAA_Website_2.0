@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-x-clip bg-white">
-      <PageHero title="Find your track" text="Four semester-long tracks. Learn in weekly workshops, build a project with help from TAs and present it at the Research Gala." />
+      <PageHero title="Project series" text="Four semester-long tracks. Learn in weekly workshops, build a project with help from TAs and present it at the Research Gala." />
       <Journey />
       <section className={styles.join} id="join">
         <Container>
