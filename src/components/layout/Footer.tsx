@@ -5,6 +5,7 @@ import React from 'react';
 import { Container } from './Container';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 const columns = [
@@ -41,12 +42,15 @@ interface FooterProps {
 }
 
 export function Footer({ currentYear }: FooterProps) {
+  // The homepage already ends with its own invite, so skip the cards there.
+  const showCards = usePathname() !== '/';
   const newsletterUrl = process.env.NEXT_PUBLIC_NEWSLETTER_URL;
 
   return (
     <footer className="bg-[var(--background)] text-[var(--text-black)]">
-      
-      {/* MAIN FOOTER CONTENT */}
+      {showCards && (
+      <>
+{/* MAIN FOOTER CONTENT */}
       <div className="border-t border-black/[0.06]">
         <Container>
           <div className="mx-auto max-w-7xl py-10 md:py-12">
@@ -136,7 +140,9 @@ export function Footer({ currentYear }: FooterProps) {
           </div>
         </Container>
       </div>
-      
+      </>
+      )}
+
       {/* FOOTER NAVIGATION */}
       <div className="border-t border-black/[0.07]">
         <Container>

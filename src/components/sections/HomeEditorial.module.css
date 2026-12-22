@@ -1,7 +1,5 @@
 .runway { height: 110px; position: relative; display: flex; align-items: center; gap: 14px; padding-left: 18px; }
-.runway::after { content: ''; height: 1px; background: linear-gradient(to right,#B3132B,transparent); flex: 1; margin-left: 20px; }
 .dock { position: relative; flex: 0 0 96px; width: 96px; height: 100px; z-index: 2; }
 @media (max-width: 767px) {
   .runway { padding-left: 0; }
-  .runway::after { display: none; }
 }

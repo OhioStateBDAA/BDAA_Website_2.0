@@ -112,7 +112,7 @@ export default function AboutPage() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12">
               <div>
                 <h2 className="text-3xl md:text-4xl font-display font-bold text-black mb-4 md:mb-0">
-                  Meet the team
+                  Our Team
                 </h2>
                 <p className="text-black leading-relaxed mb-6 md:mb-0">
                   Click anyone to read more about them.
