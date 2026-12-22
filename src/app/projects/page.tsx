@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
-import { Navbar } from '@/components/layout/Navbar';
-import { Streams } from '@/components/motion/Streams';
+import { PageHero } from '@/components/layout/PageHero';
 import { notionHub } from '@/data/events';
 import { socialLinks } from '@/data/socialLinks';
 import { Journey } from './Journey';
@@ -16,16 +15,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-x-clip bg-white">
-      <div className={styles.hero}>
-        <Streams className={styles.streams} color="163,25,31" />
-        <Navbar />
-        <Container>
-          <div className={styles.heroCopy}>
-            <h1><span>Show up with nothing. </span><span>Leave with a project.</span></h1>
-            <p>Every week you either learn something in a workshop or build with your track. At the end of the semester, you present at the Research Gala.</p>
-          </div>
-        </Container>
-      </div>
+      <PageHero title="Find your track" text="Four ways to spend a semester at BDAA. Learn it in workshops, build it with help, and present it at the Research Gala." />
       <Journey />
       <section className={styles.gala}>
         <Image src="/img/activities/project-series.jpg" alt="Students presenting project posters at the Research Gala" fill sizes="100vw" />

@@ -1,10 +1,10 @@
 import styles from './scene.module.css';
 
-const RED = '#A3191F';
+const RED = '#B3132B';
 const GOLD = '#FFC653';
 const BLUE = '#8FAEF5';
-const INK = '#2B1A1D';
-const PALE = '#E9DFD6';
+const INK = '#1C1C1E';
+const PALE = '#E1E5ED';
 const COUNT = 36;
 
 /** One block. Positions are percentages of the stage; radius is in pixels. */
@@ -30,9 +30,9 @@ const groupPoint = (i: number, tidy: boolean): [number, number, string] => {
 const dashboard: Mark[] = [
   { x: 6, y: 8, w: 88, h: 10, c: INK, r: 6 },
   { x: 6, y: 22, w: 27, h: 20, c: RED, r: 6 }, { x: 36.5, y: 22, w: 27, h: 20, c: GOLD, r: 6 }, { x: 67, y: 22, w: 27, h: 20, c: BLUE, r: 6 },
-  { x: 6, y: 46, w: 56, h: 46, c: '#F4EDE6', r: 6 }, { x: 65, y: 46, w: 29, h: 46, c: '#F4EDE6', r: 6 },
-  ...[14, 22, 19, 30, 26, 36, 33, 38].map((h, i) => ({ x: 10 + i * 6.2, y: 88 - h, w: 4.4, h, c: i === 7 ? RED : '#C9A9A2', r: 3 })),
-  ...[22, 17, 13, 8].map((w, i) => ({ x: 68, y: 53 + i * 9, w, h: 5, c: i ? '#C9A9A2' : RED, r: 3 })),
+  { x: 6, y: 46, w: 56, h: 46, c: '#EEF1F7', r: 6 }, { x: 65, y: 46, w: 29, h: 46, c: '#EEF1F7', r: 6 },
+  ...[14, 22, 19, 30, 26, 36, 33, 38].map((h, i) => ({ x: 10 + i * 6.2, y: 88 - h, w: 4.4, h, c: i === 7 ? RED : '#B9C0CE', r: 3 })),
+  ...[22, 17, 13, 8].map((w, i) => ({ x: 68, y: 53 + i * 9, w, h: 5, c: i ? '#B9C0CE' : RED, r: 3 })),
 ];
 const wireframe: Mark[] = [
   { x: 14, y: 6, w: 72, h: 88, c: '#fff', r: 12 }, { x: 14, y: 6, w: 72, h: 9, c: INK, r: 12 },
@@ -40,8 +40,8 @@ const wireframe: Mark[] = [
   { x: 19, y: 21, w: 34, h: 6, c: INK, r: 3 }, { x: 19, y: 30, w: 26, h: 3, c: PALE, r: 3 }, { x: 19, y: 35, w: 29, h: 3, c: PALE, r: 3 },
   { x: 19, y: 42, w: 16, h: 8, c: RED, r: 6 }, { x: 58, y: 21, w: 23, h: 29, c: GOLD, r: 8 },
   ...[0, 1, 2].flatMap(k => [
-    { x: 19 + k * 21.3, y: 57, w: 19.5, h: 31, c: '#F4EDE6', r: 8 }, { x: 21 + k * 21.3, y: 60, w: 15.5, h: 12, c: [BLUE, RED, GOLD][k], r: 5 },
-    { x: 21 + k * 21.3, y: 76, w: 13, h: 3, c: '#C9A9A2', r: 3 }, { x: 21 + k * 21.3, y: 81, w: 9, h: 3, c: PALE, r: 3 },
+    { x: 19 + k * 21.3, y: 57, w: 19.5, h: 31, c: '#EEF1F7', r: 8 }, { x: 21 + k * 21.3, y: 60, w: 15.5, h: 12, c: [BLUE, RED, GOLD][k], r: 5 },
+    { x: 21 + k * 21.3, y: 76, w: 13, h: 3, c: '#B9C0CE', r: 3 }, { x: 21 + k * 21.3, y: 81, w: 9, h: 3, c: PALE, r: 3 },
   ]),
 ];
 const stage: Mark[] = [
@@ -52,14 +52,14 @@ const stage: Mark[] = [
 const chat: Mark[] = [
   { x: 27, y: 4, w: 46, h: 92, c: INK, r: 26 }, { x: 29, y: 8, w: 42, h: 84, c: '#fff', r: 20 }, { x: 33, y: 12, w: 20, h: 4, c: INK, r: 3 },
   { x: 45, y: 21, w: 23, h: 11, c: RED, r: 10 }, { x: 32, y: 36, w: 27, h: 8, c: PALE, r: 10 },
-  { x: 32, y: 47, w: 34, h: 26, c: '#F4EDE6', r: 10 },
-  ...[0, 1, 2].flatMap(k => [dot(36, 53 + k * 7, RED, 2.6), { x: 39.5, y: 51.4 + k * 7, w: [21, 16, 19][k], h: 3.2, c: '#C9A9A2', r: 3 }]),
+  { x: 32, y: 47, w: 34, h: 26, c: '#EEF1F7', r: 10 },
+  ...[0, 1, 2].flatMap(k => [dot(36, 53 + k * 7, RED, 2.6), { x: 39.5, y: 51.4 + k * 7, w: [21, 16, 19][k], h: 3.2, c: '#B9C0CE', r: 3 }]),
   { x: 32, y: 80, w: 29, h: 7, c: PALE, r: 99 }, dot(65, 83.5, RED, 4.6),
 ];
 const poster: Mark[] = [
   { x: 10, y: 5, w: 80, h: 90, c: '#fff', r: 4 }, { x: 10, y: 5, w: 80, h: 17, c: RED, r: 4 }, { x: 15, y: 10, w: 42, h: 6, c: '#fff', r: 3 },
-  ...[0, 1, 2, 3, 4].map(k => ({ x: 15, y: 29 + k * 5.4, w: [21, 19, 22, 17, 20][k], h: 2.6, c: '#C9A9A2', r: 3 })),
-  { x: 15, y: 60, w: 22, h: 28, c: GOLD, r: 6 }, { x: 41, y: 29, w: 44, h: 34, c: '#F4EDE6', r: 6 },
+  ...[0, 1, 2, 3, 4].map(k => ({ x: 15, y: 29 + k * 5.4, w: [21, 19, 22, 17, 20][k], h: 2.6, c: '#B9C0CE', r: 3 })),
+  { x: 15, y: 60, w: 22, h: 28, c: GOLD, r: 6 }, { x: 41, y: 29, w: 44, h: 34, c: '#EEF1F7', r: 6 },
   ...[8, 13, 11, 18, 16, 23, 26].map((h, i) => ({ x: 45 + i * 5.4, y: 59 - h, w: 3.8, h, c: BLUE, r: 2 })),
   ...[0, 1, 2].map(k => ({ x: 41 + k * 15.3, y: 68, w: 13.4, h: 20, c: [BLUE, RED, INK][k], r: 6 })),
 ];
@@ -71,8 +71,8 @@ const miniPhones: Mark[] = [0, 1, 2].flatMap(k => {
     { x, y, w: 26, h, c: INK, r: 16 }, { x: x + 1.5, y: y + 3, w: 23, h: h - 6, c: '#fff', r: 12 },
     { x: x + 4, y: y + 8 * u, w: 11, h: 3.5, c: k ? INK : PALE, r: 3 },
     { x: x + 10, y: y + 17 * u, w: 11.5, h: 8 * u, c: [PALE, GOLD, RED][k], r: 8 },
-    { x: x + 4, y: y + 30 * u, w: 17, h: 17 * u, c: '#F4EDE6', r: 8 },
-    { x: x + 6, y: y + 34 * u, w: k ? 12 : 8, h: 3, c: k === 2 ? BLUE : '#C9A9A2', r: 3 },
+    { x: x + 4, y: y + 30 * u, w: 17, h: 17 * u, c: '#EEF1F7', r: 8 },
+    { x: x + 6, y: y + 34 * u, w: k ? 12 : 8, h: 3, c: k === 2 ? BLUE : '#B9C0CE', r: 3 },
     { x: x + 6, y: y + 40 * u, w: k === 2 ? 9 : 5, h: 3, c: k === 2 ? BLUE : PALE, r: 3 },
     { x: x + 4, y: y + 54 * u, w: 17, h: 6 * u, c: k === 2 ? GOLD : PALE, r: 99 },
   ];
@@ -81,7 +81,7 @@ const miniPhones: Mark[] = [0, 1, 2].flatMap(k => {
 const scenes: Record<string, Scene[]> = {
   'data-science': [
     { mark: i => ({ x: 6 + (i % 6) * 15 + (rand(i) - .5) * 8, y: 8 + Math.floor(i / 6) * 14.5 + (rand(i, 2) - .5) * 9, w: 8 + rand(i, 3) * 7, h: 8, c: i % 7 === 3 ? 'transparent' : mixed(i * 5), r: 4, turn: (rand(i, 4) - .5) * 34 }), notes: [] },
-    { mark: i => ({ x: 6 + (i % 6) * 14.8, y: 8 + Math.floor(i / 6) * 14.5, w: 13.6, h: 12, c: i < 6 ? INK : i % 6 === 0 ? '#D9C6BB' : PALE, r: 4 }), notes: [] },
+    { mark: i => ({ x: 6 + (i % 6) * 14.8, y: 8 + Math.floor(i / 6) * 14.5, w: 13.6, h: 12, c: i < 6 ? INK : i % 6 === 0 ? '#C9CFDB' : PALE, r: 4 }), notes: [] },
     { mark: i => { const x = i / COUNT; return dot(11 + x * 78, 82 - x * 58 + (rand(i, 5) - .5) * 24, i === 30 ? GOLD : RED, i === 30 ? 6 : 3.6); }, notes: [{ x: 6, y: 5, text: 'What stands out?' }] },
     { mark: i => pick(dashboard, i, 34, 70), notes: [] },
     { mark: i => i === 0 ? { x: 1, y: 53, w: 98, h: 1.3, c: INK, r: 9, turn: -29 } : trend(i, 15), notes: [{ x: 6, y: 5, text: 'Does it hold up?' }] },
@@ -113,15 +113,15 @@ const scenes: Record<string, Scene[]> = {
     { mark: i => stage[i] ?? dot(12 + ((i - stage.length) % 10) * 8.4 + (Math.floor((i - stage.length) / 10) % 2) * 4, 68 + Math.floor((i - stage.length) / 10) * 10, mixed(i), 5.6), notes: [] },
     { mark: i => i < 3 ? dot(18 + (i === 1 ? 9 : 0), 24 + i * 26, mixed(i), 15) : i === 3 ? { x: 62, y: 22, w: 30, h: 56, c: INK, r: 14 }
       : i < 10 ? { x: 67 + ((i - 4) % 2) * 11, y: 30 + Math.floor((i - 4) / 2) * 13, w: 8.5, h: 8.5, c: GOLD, r: 4 } : i === 10 ? { x: 73, y: 68, w: 8, h: 10, c: '#fff', r: 4 }
-        : i < 30 ? dot(38 + ((i - 11) % 7) * 3.2, [28, 50, 72][Math.floor((i - 11) / 7)] + (Math.floor((i - 11) / 7) - 1) * -((i - 11) % 7) * 2.4, '#C9A9A2', 1.5) : hide(50, 50),
+        : i < 30 ? dot(38 + ((i - 11) % 7) * 3.2, [28, 50, 72][Math.floor((i - 11) / 7)] + (Math.floor((i - 11) / 7) - 1) * -((i - 11) % 7) * 2.4, '#B9C0CE', 1.5) : hide(50, 50),
       notes: [{ x: 11, y: 90, text: 'Your team' }, { x: 66, y: 86, text: 'Your client' }] },
   ],
   'foundations-ai': [
-    { mark: i => { const row = Math.floor(i / 3); const y = 6 + row * 7.6; return i % 3 === 0 ? { x: 9, y, w: 4, h: 5, c: row < 3 ? RED : PALE, r: 3 } : i % 3 === 1 ? { x: 16, y, w: 46, h: 5, c: '#D9C6BB', r: 3 } : { x: 66, y, w: 25, h: 5, c: PALE, r: 3 }; }, notes: [] },
+    { mark: i => { const row = Math.floor(i / 3); const y = 6 + row * 7.6; return i % 3 === 0 ? { x: 9, y, w: 4, h: 5, c: row < 3 ? RED : PALE, r: 3 } : i % 3 === 1 ? { x: 16, y, w: 46, h: 5, c: '#C9CFDB', r: 3 } : { x: 66, y, w: 25, h: 5, c: PALE, r: 3 }; }, notes: [] },
     { mark: i => {
       // Boxes come last so they sit above the ring of dots.
       if (i > 31) { const n = i - 32; return { x: [39, 73, 39, 5][n], y: [4, 41, 78, 41][n], w: 22, h: 18, c: [RED, GOLD, INK, BLUE][n], r: 14 }; }
-      const a = (i / 32) * 6.283; return dot(50 + Math.cos(a) * 33, 50 + Math.sin(a) * 36, '#C9A9A2', 1.8);
+      const a = (i / 32) * 6.283; return dot(50 + Math.cos(a) * 33, 50 + Math.sin(a) * 36, '#B9C0CE', 1.8);
     }, notes: [{ x: 50, y: 13, text: 'Goal', light: true, big: true }, { x: 84, y: 50, text: 'Decide', big: true }, { x: 50, y: 87, text: 'Use a tool', light: true, big: true }, { x: 16, y: 50, text: 'Check', big: true }] },
     { mark: i => pick(chat, i), notes: [] },
     { mark: i => pick(poster, i), notes: [] },
@@ -143,12 +143,12 @@ export function TrackScene({ track, scene, className = '' }: { track: string; sc
           <span key={i} className={styles.mark} style={{
             left: pct(m.x), top: pct(m.y), width: pct(m.w), height: pct(m.h), borderRadius: m.r ?? 0, opacity: m.o ?? 1,
             backgroundColor: m.c, transform: `rotate(${(m.turn ?? 0).toFixed(1)}deg)`, transitionDelay: `${(i % 12) * 22}ms`, zIndex: i,
-            outline: m.c === 'transparent' ? '2px dashed #C9A9A2' : '2px dashed transparent',
+            outline: m.c === 'transparent' ? '2px dashed #B9C0CE' : '2px dashed transparent',
           }} />
         );
       })}
       {notes.map(note => (
-        <span key={`${track}-${scene}-${note.text}-${note.x}`} className={note.big ? styles.big : styles.note}
+        <span key={`${track}-${scene}-${note.text}-${note.x}`} data-note="" className={note.big ? styles.big : styles.note}
           style={{ left: `${note.x}%`, top: `${note.y}%`, color: note.light ? '#fff' : INK }}>{note.text}</span>
       ))}
     </div>

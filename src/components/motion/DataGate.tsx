@@ -3,9 +3,9 @@
 import { useCanvas } from './useCanvas';
 
 const GLYPHS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '?', 'NaN', '%', '$', ',', 'null', '#', '-'];
-const COLORS = ['#FFC653', '#BFD1FF', '#FF7A6B', '#FFFFFF'];
+const COLORS = ['#B3132B', '#FFC653', '#8FAEF5'];
 export const INPUT = '#B3132B';
-export const OUTPUT = '#2A0A12';
+export const OUTPUT = '#FFFFFF';
 const SHAPES = [
   (c: number) => .25 + .75 * c,
   (c: number) => Math.exp(-((c - .5) ** 2) / .05),
@@ -137,7 +137,7 @@ export function DataGate({ className, slash = .5, slashSelector, chart = .5 }: {
         context.fillRect(bit.x, bit.y, cell, cell);
       }
       // The gate itself.
-      context.strokeStyle = '#fff';
+      context.strokeStyle = '#FFC653';
       context.lineWidth = narrow ? 7 : 12;
       context.beginPath();
       context.moveTo(edge(-20), -20); context.lineTo(edge(h + 20), h + 20);

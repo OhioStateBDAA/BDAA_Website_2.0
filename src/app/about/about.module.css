@@ -1,0 +1,9 @@
+.offers { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 28px; padding: 24px 0 40px; }
+.offers div { border-top: 5px solid var(--highlight); padding-top: 18px; }
+.offers div:nth-child(2) { border-color: #FFC653; }
+.offers div:nth-child(3) { border-color: #8FAEF5; }
+.offers div:nth-child(4) { border-color: #000; }
+.offers dt { font: 800 clamp(24px,2.3vw,34px)/1.05 var(--font-display); letter-spacing: -.03em; color: #000; }
+.offers dd { margin-top: 10px; font-size: 17px; line-height: 1.5; color: #33363c; max-width: 260px; }
+@media (max-width: 899px) { .offers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 479px) { .offers { grid-template-columns: 1fr; } }

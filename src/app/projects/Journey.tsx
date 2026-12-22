@@ -10,6 +10,7 @@ import styles from './projects.module.css';
 export function Journey() {
   const [selected, setSelected] = useState(0);
   const [step, setStep] = useState(0);
+  const [beat, setBeat] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLSpanElement>(null);
@@ -48,12 +49,19 @@ export function Journey() {
     return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); };
   }, [selected]);
 
-  const choose = (index: number) => {
+  // The four previews at the top play on their own until you scroll past them.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => { if ((top.current?.getBoundingClientRect().top ?? 0) > 0) setBeat(value => value + 1); }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
+  const choose = (index: number, jump = false) => {
     setSelected(index);
     setStep(0);
     window.history.replaceState(null, '', `#${tracks[index].id}`);
     const place = top.current?.getBoundingClientRect().top ?? 0;
-    if (place < -40) top.current?.scrollIntoView();
+    if (jump || place < -40) top.current?.scrollIntoView();
   };
   const onKeyDown = (event: KeyboardEvent) => {
     const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -65,6 +73,18 @@ export function Journey() {
   };
 
   return (
+    <>
+    <Container>
+      <div className={styles.tiles}>
+        {tracks.map((item, i) => (
+          <button key={item.id} type="button" onClick={() => choose(i, true)}>
+            <TrackScene track={item.id} scene={(beat + i) % 4} />
+            <strong>{item.name}</strong>
+            <span>{item.short}</span>
+          </button>
+        ))}
+      </div>
+    </Container>
     <div ref={top} className={styles.journey}>
       <div className={styles.bar}>
         <Container>
@@ -105,5 +125,6 @@ export function Journey() {
         </section>
       </Container>
     </div>
+    </>
   );
 }

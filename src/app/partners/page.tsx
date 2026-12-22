@@ -1,10 +1,11 @@
 'use client'
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
-import { Navbar } from '@/components/layout/Navbar';
+import { PageHero } from '@/components/layout/PageHero';
+import styles from './partners.module.css';
 import { Button } from '@/components/ui/Button';
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Calendar, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
+import { CheckCircle, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import emailjs from '@emailjs/browser';
@@ -18,37 +19,28 @@ interface EventImage {
   title: string;
   description: string;
   imageUrl: string;
-  date?: string;
-  location?: string;
 }
 
 
 
-// Sample event images - replace with your actual event images
 const eventImages: EventImage[] = [
   {
     id: 1,
-    title: "Data I/O Hackathon 2025",
-    description: "Our flagship hackathon brought together 100+ students to solve real-world data challenges.",
-    imageUrl: "/img/events/dataio.JPG", // Replace with actual image path
-    date: "February 08, 2025",
-    location: "Keenan Center for Entrepreneurship"
+    title: "Data I/O",
+    description: "Our one-day hackathon. More than 100 students came in 2025 to work on real data.",
+    imageUrl: "/img/events/dataio.JPG"
   },
   {
     id: 2,
-    title: "BDAA Research Gala",
-    description: "Members spent the semester working on innovative data science projects and presented their work in front of industry professionals.",
-    imageUrl: "/img/events/gala.JPG", // Replace with actual image path
-    date: "April 20, 2025",
-    location: "Student Union"
+    title: "Research Gala",
+    description: "Members present the projects they spent all semester building, in front of people from the industry.",
+    imageUrl: "/img/events/gala.JPG"
   },
   {
     id: 3,
-    title: "Bank of America Tech Talk",
-    description: "BDAA is proud to host weekly tech talks led by professionals making a difference in industry.",
-    imageUrl: "/img/events/BOA.JPG", // Replace with actual image path
-    date: "March 2025",
-    location: "Pomerene Hall"
+    title: "Tech talks",
+    description: "Professionals share what the work is really like. Bank of America came in 2025.",
+    imageUrl: "/img/events/BOA.JPG"
   },
 
 ];
@@ -57,27 +49,9 @@ const emailConfigured = Boolean(process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID && pr
 
 export default function PartnersPage() {
   const reduceMotion = useReducedMotion();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
-
-  // Image carousel navigation functions
-  const nextImageSlide = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === eventImages.length - 1 ? 0 : prevIndex + 1
-    );
-  };
-
-  const prevImageSlide = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === 0 ? eventImages.length - 1 : prevIndex - 1
-    );
-  };
-
-  const goToImageSlide = (index: number) => {
-    setCurrentImageIndex(index);
-  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -128,136 +102,21 @@ export default function PartnersPage() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="page-partners  w-full max-w-full overflow-hidden    min-h-screen w-full bg-bd-background">
-      <Navbar />
+    <main id="main-content" tabIndex={-1} className="page-partners  w-full max-w-full overflow-x-clip min-h-screen w-full bg-bd-background">
+      <PageHero title="Partner with BDAA" text="Give a tech talk, bring a dataset, sponsor Data I/O, or just come meet students who already work with data.">
+        <a href="#sponsorship-application">Get in touch</a>
+      </PageHero>
 
-      {/* Hero Section */}
-      <Section padding="lg" background="default">
-        <Container>
-          <motion.div
-            className="max-w-4xl mx-auto text-center"
-            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-black mb-6">
-              Become a partner of BDAA
-            </h1>
-            <p className="text-lg text-black leading-relaxed mb-8">
-              We partner with companies to host tech talks and various events that enable our students to gain valuable industry experience and learn about best practices. This collaborative approach allows our members to network and grow in a supportive environment where they have access to professional guidance. Beyond networking events, we also provide comprehensive professional support including resume reviews, LinkedIn headshots, and other career development resources to help our students succeed in the data and analytics industry.
-            </p>
-            <div className="mt-8">
-              <button
-                onClick={() => document.getElementById('sponsorship-application')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })}
-                className="site-button bg-[var(--highlight)] text-white"
-              >Become a partner</button>
-            </div>
-          </motion.div>
-        </Container>
-      </Section>
-
-
-      {/* Events Carousel Section */}
-
-
-      {/* Event Images Carousel Section */}
-      <Section padding="lg" background="highlight">
-        <Container>
-          <div>
-            <div className="relative">
-              {/* Navigation Buttons */}
-              <button
-                aria-label="Previous event"
-                onClick={prevImageSlide}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-full p-3 transition-all duration-300 group"
-              >
-                <ChevronLeft className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-              </button>
-
-              <button
-                aria-label="Next event"
-                onClick={nextImageSlide}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-full p-3 transition-all duration-300 group"
-              >
-                <ChevronRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-              </button>
-
-              {/* Single Event Card Container */}
-              <div className="mb-10">
-                <h2 className='text-center font-bold mb-8 text-white'>Our Events in Action</h2>
-
-                {/* Single Event Card */}
-                <div className="flex justify-center px-4">
-                  <div className="w-full max-w-4xl">
-                    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl overflow-hidden">
-                      {/* Event Image */}
-                      <div className="relative overflow-hidden h-64 sm:h-[380px] lg:h-[480px]">
-                        <Image
-                          src={eventImages[currentImageIndex].imageUrl}
-                          alt={eventImages[currentImageIndex].title}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 1024px) 100vw, 896px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-
-                        {/* Event metadata overlay */}
-                        <div className="absolute bottom-4 left-4 text-white">
-                          {eventImages[currentImageIndex].date && (
-                            <div className="flex items-center gap-2 mb-2">
-                              <Calendar className="w-4 h-4" />
-                              <span className="text-sm font-medium">{eventImages[currentImageIndex].date}</span>
-                            </div>
-                          )}
-                          {eventImages[currentImageIndex].location && (
-                            <div className="flex items-center gap-2">
-                              <MapPin className="w-4 h-4" />
-                              <span className="text-sm font-medium">{eventImages[currentImageIndex].location}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Event Details */}
-                      <div className="event-details-section">
-                        <h3 className="event-title">
-                          {eventImages[currentImageIndex].title}
-                        </h3>
-                        <p className="event-description">
-                          {eventImages[currentImageIndex].description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Dot Indicators */}
-              <div className="flex justify-center mt-12 space-x-3">
-                {eventImages.map((_, index) => (
-                  <button
-                    key={index}
-                    aria-label={`Show event ${index + 1}: ${eventImages[index].title}`}
-                    aria-pressed={index === currentImageIndex}
-                    onClick={() => goToImageSlide(index)}
-                    className={`w-8 h-8 rounded-full transition-all duration-300 ${index === currentImageIndex
-                        ? 'bg-white scale-125'
-                        : 'bg-white/30 hover:bg-white/50'
-                      }`}
-                  />
-                ))}
-              </div>
-
-              {/* Event Counter */}
-              <div className="text-center mt-8">
-                <span className="text-white/70 text-lg">
-                  {currentImageIndex + 1} of {eventImages.length}
-                </span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <Container>
+        <div className={styles.events}>
+          {eventImages.map(event => (
+            <figure key={event.id}>
+              <div><Image src={event.imageUrl} alt={event.title} fill sizes="(max-width: 899px) 92vw, 400px" /></div>
+              <figcaption><h2>{event.title}</h2><p>{event.description}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </Container>
 
       {/* Sponsorship Application Form */}
       <Section padding="lg" background="default" id="sponsorship-application">
@@ -265,10 +124,10 @@ export default function PartnersPage() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-display font-bold text-black mb-6">
-                Sponsorship Application
+                Let’s work together
               </h2>
               <p className="text-lg text-black leading-relaxed">
-                Ready to support our mission? Fill out the form below and we&apos;ll get back to you.
+                {emailConfigured ? 'Fill out the form and we’ll get back to you.' : 'Email us and tell us what you have in mind.'}
               </p>
             </div>
 
@@ -297,7 +156,7 @@ export default function PartnersPage() {
 
             {!emailConfigured && (
               <p className="surface-card rounded-xl bg-white p-6 text-black">
-                To discuss a partnership, email <a className="underline font-semibold" href="mailto:info@bdaa-osu.edu">info@bdaa-osu.edu</a>. Online applications are temporarily unavailable.
+                To discuss a partnership, email <a className="underline font-semibold" href="mailto:info@bdaa-osu.edu">info@bdaa-osu.edu</a>.
               </p>
             )}
             {emailConfigured && <form onSubmit={handleSubmit} className="surface-card bg-[var(--background-white)] text-black p-8 rounded-xl border border-[var(--border-black)]">

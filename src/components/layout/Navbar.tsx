@@ -65,7 +65,7 @@ export function Navbar() {
             href={JOIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--highlight)] px-5 font-bold text-white transition-colors hover:bg-[#861B21]"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--highlight)] px-5 font-bold text-white transition-colors hover:bg-[#B3132B]"
           >
             Join BDAA
           </a>

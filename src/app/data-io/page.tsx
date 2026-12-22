@@ -50,12 +50,12 @@ export default function DataIOPage() {
           <div>{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
         </nav>
         <div className={styles.poster}>
-          <h1 aria-label="Data I/O"><span>Data</span><span className={styles.io} aria-hidden="true">I<i data-slash="" />O</span></h1>
+          <h1 aria-label="Data I/O"><span>Data</span><span className={styles.io} aria-hidden="true">I<i data-slash="" /><b>O</b></span></h1>
           <div className={styles.pitch} data-quiet="">
             <p>Ohio State’s data hackathon. Bring in a mess. Walk out with an answer.</p>
             <p className={styles.date}>{DATE}</p>
             <div className={styles.actions}>
-              {tallyId ? <a href="#signup">Sign up</a> : <a href={socialLinks.groupMe} target="_blank" rel="noopener noreferrer">Get told when signups open</a>}
+              {tallyId ? <a href="#signup">Sign up</a> : <a href={socialLinks.groupMe} target="_blank" rel="noopener noreferrer">Get notified</a>}
               <a href="#sponsors">Sponsor it</a>
             </div>
           </div>

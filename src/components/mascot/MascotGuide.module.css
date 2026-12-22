@@ -27,7 +27,7 @@
 .tabs button[aria-pressed=true] { background: white; color: #81271f; font-weight: 700; box-shadow: 0 2px 5px #00000009; }
 .content h2 { font: 700 29px/1.1 var(--font-display); letter-spacing: -1.2px; margin: 0 0 13px; }
 .content p { font-size: 13px; line-height: 1.75; color: #65554f; margin-bottom: 19px; }
-.cta { display: flex; align-items: center; justify-content: space-between; background: #83291f; color: white; padding: 15px 18px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.cta { display: flex; align-items: center; justify-content: space-between; background: #B3132B; color: white; padding: 15px 18px; border-radius: 12px; font-size: 12px; font-weight: 700; }
 .cta:hover { background: #632019; }
 .content .note { font-size: 10px; line-height: 1.5; margin: 12px 0 0; }
 .settings { display: flex; justify-content: space-between; border-top: 1px solid #e8dfd2; padding: 8px 18px; }
@@ -42,4 +42,4 @@
   .content h2 { font-size: 25px; }
 }
 
-.launcher:focus-visible { outline: 2px solid #83291f; outline-offset: 3px; }
+.launcher:focus-visible { outline: 2px solid #B3132B; outline-offset: 3px; }

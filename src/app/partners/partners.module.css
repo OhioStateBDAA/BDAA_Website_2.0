@@ -1,0 +1,8 @@
+.events { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding-bottom: 40px; }
+.events figure > div { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+.events img { object-fit: cover; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.events figure:hover img { transform: scale(1.06); }
+.events figcaption { padding-top: 20px; }
+.events h2 { font-size: clamp(28px,3vw,42px); line-height: 1; color: #000; }
+.events p { margin-top: 10px; font-size: 17px; line-height: 1.5; color: #33363c; max-width: 340px; }
+@media (max-width: 899px) { .events { grid-template-columns: 1fr; gap: 44px; } .events figure > div { aspect-ratio: 3 / 2; } }
