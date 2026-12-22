@@ -72,7 +72,7 @@ export default function AboutPage() {
                   Our Team
                 </h2>
                 <p className="text-black leading-relaxed mb-6 md:mb-0">
-                  Click anyone to read more about them.
+                  Select an officer to read more.
                 </p>
               </div>
               

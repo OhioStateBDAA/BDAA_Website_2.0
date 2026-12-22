@@ -112,9 +112,21 @@ async function fetchDirectRSS(username: string): Promise<MediumPost[]> {
   }
 }
 
+// Feed text contains HTML tags and entities such as &amp;.
+const entities: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&nbsp;': ' ', '&amp;': '&' };
+function plainText(html: string) {
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&(?:lt|gt|quot|apos|nbsp|amp);/g, entity => entities[entity])
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // Individual Post Card Component
 function MediumPostCard({ post }: { post: MediumPost }) {
-  const cleanDescription = post.description?.replace(/<[^>]*>/g, '').substring(0, 250);
+  const text = plainText(post.description ?? '');
+  const summary = text.length > 220 ? text.slice(0, 220).replace(/[\s.,;:]+\S*$/, '') + '…' : text;
   const formattedDate = new Date(post.pubDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -128,14 +140,14 @@ function MediumPostCard({ post }: { post: MediumPost }) {
           href={post.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-blue-600 transition-colors duration-200"
+          className="transition-colors duration-200"
         >
-          {post.title}
+          {plainText(post.title)}
         </Link>
       </h2>
       
       <p className="text-gray-600 mb-4 leading-relaxed">
-        {cleanDescription}...
+        {summary}
       </p>
       
       {post.categories.length > 0 && (
@@ -143,18 +155,15 @@ function MediumPostCard({ post }: { post: MediumPost }) {
           {post.categories.slice(0, 3).map((category, index) => (
             <span 
               key={index}
-              className="px-3 py-1 bg-[#f1e5df] text-[#793326] text-sm rounded-full"
+              className="px-3 py-1 bg-[#EEF1F7] text-[#33363c] text-sm rounded-full"
             >
-              {category}
+              {category.replace(/-/g, ' ')}
             </span>
           ))}
         </div>
       )}
       
       <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-        <span className="text-sm font-medium text-gray-700">
-          {post.author}
-        </span>
         <time className="text-sm text-gray-500">
           {formattedDate}
         </time>
@@ -186,7 +195,7 @@ export default async function BlogPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="page-blog  w-full max-w-full overflow-hidden    min-h-screen bg-bd-background">
-      <PageHero title="From the blog" text="Tips, project series write-ups and event recaps, written by BDAA members." />
+      <PageHero title="From the blog" text="Event recaps and project guides written by BDAA members." />
 
       <div className="site-container max-w-[1280px] mx-auto pb-16">
         {posts.length > 0 ? (

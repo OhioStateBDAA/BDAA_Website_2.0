@@ -7,7 +7,6 @@ import { MovingStrip } from '@/components/motion/MovingStrip';
 import { socialLinks } from '@/data/socialLinks';
 import { eventDateKey, formatEventDate } from '@/lib/eventDates';
 import { fetchEventsFromAirtable } from '@/services/airtable';
-import { Scoring } from './Scoring';
 import { SignupForm } from './SignupForm';
 import styles from './data-io.module.css';
 
@@ -24,7 +23,7 @@ async function getDetails() {
     .catch(() => undefined);
   if (!event) return { when: `Spring ${YEAR}. Date to be announced.`, where: 'Ohio State, Columbus campus' };
   return {
-    when: formatEventDate(event.date) + (event.time ? `, ${event.time}` : ''),
+    when: formatEventDate(event.date) + (event.time ? `, ${event.time.replace(/ /g, '\u00a0')}` : ''),
     where: event.location || 'Ohio State, Columbus campus',
   };
 }
@@ -87,6 +86,7 @@ export default async function DataIOPage() {
             <div><dt>Teams</dt><dd>One to four students. You can sign up alone.</dd></div>
             <div><dt>Experience</dt><dd>Beginner and advanced tracks</dd></div>
           </dl>
+          <p className={styles.recap}>Data I/O 2026 had more than 270 registrations and 45 projects. <a href="https://medium.com/@ohiostatebdaa/data-i-o-2026-celebrating-innovation-in-data-science-df8f05951b97" target="_blank" rel="noopener noreferrer">Read the recap</a></p>
         </Container>
         <MovingStrip speed={60} gap={16} className={styles.photos}>
           {[
@@ -129,7 +129,6 @@ export default async function DataIOPage() {
         <Container>
           <h2>Prizes</h2>
           <ul>{prizes.map(prize => <li key={prize.name}><strong>{prize.name}</strong><span>{prize.text}</span></li>)}</ul>
-          <Scoring />
         </Container>
       </section>
 

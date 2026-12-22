@@ -341,6 +341,7 @@ body { --font-primary: var(--font-geist-sans), Arial, sans-serif; font-family: v
 .site-button:hover { filter: brightness(1.1); box-shadow: 0 4px 14px #30251a12; }
 .site-button:disabled { opacity: .5; cursor: not-allowed; }
 .navbar .hero-button { height: 46px; font-size: 14px; }
+@media (min-width: 768px) and (max-width: 899px) { .navbar { padding-inline: 16px; } .navbar-links { gap: 14px; } }
 .surface-card, .activity-card { border: 1px solid #dcdee3; border-radius: 16px; box-shadow: 0 4px 20px #30251a04; }
 .page-about h1, .page-events h1, .page-partners h1, .page-blog h1 { font-family: var(--font-display); font-size: clamp(32px,4vw,48px); letter-spacing: -1.5px; line-height: 1.15; }
 .page-about > section:first-of-type, .page-events > section:first-of-type, .page-partners > section:first-of-type { padding-top: 64px; padding-bottom: 32px; }

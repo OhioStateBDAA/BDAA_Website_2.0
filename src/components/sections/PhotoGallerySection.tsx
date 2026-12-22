@@ -9,7 +9,7 @@ import styles from './home.module.css';
 const columns = [
   { drift: -40, photos: [
     { src: '/img/gallery/photo-1.jpg', width: 3612, height: 5418, alt: 'BDAA officers together on campus' },
-    { src: '/img/gallery/photo-2.jpg', width: 4671, height: 3114, alt: 'BDAA officers goofing around in a group photo' },
+    { src: '/img/gallery/photo-2.jpg', width: 4671, height: 3114, alt: 'BDAA officers in a group photo' },
   ] },
   { drift: 40, photos: [
     { src: '/img/gallery/photo-3.jpg', width: 6000, height: 4000, alt: 'BDAA members working together' },

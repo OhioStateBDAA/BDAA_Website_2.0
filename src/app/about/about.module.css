@@ -18,3 +18,7 @@
 .faq details p { padding-bottom: 20px; font-size: 17px; line-height: 1.55; color: #33363c; max-width: 600px; }
 .faq a { color: var(--highlight); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 899px) { .faq { grid-template-columns: minmax(0,1fr); } }
+.faq summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-weight: 500; color: var(--highlight); }
+.faq details[open] summary::after { content: '\2212'; }
