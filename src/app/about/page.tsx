@@ -94,7 +94,7 @@ export default function AboutPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="page-about min-h-screen w-full bg-bd-background">
-      <PageHero title="We’re BDAA" text="The Big Data and Analytics Association helps Ohio State students learn data by doing it, then helps them get where they want to go." />
+      <PageHero title="Who we are" text="The Big Data and Analytics Association helps Ohio State students learn data by doing it, then helps them get where they want to go." />
       <Container>
         <dl className={styles.offers}>
           <div><dt>Workshops</dt><dd>Hands-on training with the tools people really use.</dd></div>

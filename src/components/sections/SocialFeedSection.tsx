@@ -11,7 +11,7 @@ export function SocialFeedSection() {
       <Image src="/img/community/IceCreamSocial.jpeg" alt="BDAA members at the community ice cream social" fill sizes="100vw" />
       <Container>
         <div className={styles.communityCopy}>
-          <h2>Come say hi</h2>
+          <h2>Join BDAA</h2>
           <p>General meetings are {day}s at {time}. Any major, any year, no experience needed.</p>
           <div className={styles.actions}>
             <a className={styles.solid} href={socialLinks.groupMe} target="_blank" rel="noopener noreferrer">Join the GroupMe</a>
