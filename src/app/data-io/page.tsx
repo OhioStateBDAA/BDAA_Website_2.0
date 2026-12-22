@@ -8,13 +8,19 @@ import styles from './data-io.module.css';
 
 const display = Archivo({ subsets: ['latin'], weight: ['800'] });
 
-// Prototype: keep it out of search and unlinked until the E-Board approves it.
-export const metadata: Metadata = { title: 'Data I/O signup (prototype) | BDAA', robots: { index: false, follow: false } };
+// Set NEXT_PUBLIC_DATA_IO_TALLY_URL (for example https://tally.so/r/abc123) to open signups.
+// Until then the page shows a prototype form that saves nothing.
+const tallyId = process.env.NEXT_PUBLIC_DATA_IO_TALLY_URL?.match(/^https:\/\/tally\.so\/(?:r|embed)\/(\w+)/)?.[1];
+
+export const metadata: Metadata = {
+  title: 'Data I/O | BDAA',
+  robots: tallyId ? undefined : { index: false, follow: false },
+};
 
 export default function DataIOPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-bd-background">
-      <p className={styles.prototype}>Prototype. Signups are not open, and nothing you enter is saved or sent.</p>
+      {!tallyId && <p className={styles.prototype}>Prototype. Signups are not open, and nothing you enter is saved or sent.</p>}
       <div className={styles.hero}>
         <DataField />
         <Navbar />
@@ -38,7 +44,12 @@ export default function DataIOPage() {
               <div><dt>How it&apos;s judged</dt><dd>Exploration, analysis, insight, visuals, technical work, creativity and presentation.</dd></div>
             </dl>
           </section>
-          <SignupForm />
+          {tallyId ? (
+            <section className={styles.form} id="signup">
+              <iframe className={styles.tally} src={`https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&transparentBackground=1`} title="Data I/O signup form" />
+              <p>Form not loading? <a href={`https://tally.so/r/${tallyId}`} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+            </section>
+          ) : <SignupForm />}
         </div>
       </Container>
     </main>

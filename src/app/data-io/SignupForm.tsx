@@ -51,7 +51,7 @@ export function SignupForm() {
     const found = check(step, answers);
     if (Object.keys(found).length) { setErrors(found); return; }
     if (step < 2) { go(step + 1); return; }
-    // TODO: save to the store the E-Board picks (for example an Airtable table) from a server route.
+    // Prototype only. Real signups go through the Tally form embedded in page.tsx.
     moved.current = true;
     setDone(true);
   };

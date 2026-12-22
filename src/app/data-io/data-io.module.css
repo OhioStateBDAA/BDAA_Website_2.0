@@ -41,3 +41,5 @@
   .body { grid-template-columns: minmax(0,1fr); padding: 48px 0 64px; }
   .options { grid-template-columns: 1fr; }
 }
+.tally { width: 100%; height: 760px; border: 0; }
+.form p a { text-decoration: underline; color: var(--highlight); }
