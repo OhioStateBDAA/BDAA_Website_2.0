@@ -41,7 +41,7 @@ export function SignupForm({ groupMe }: { groupMe: string }) {
   return (
     <div className={styles.closed}>
       <h2>Signups open soon</h2>
-      <p>We’ll post the link in the GroupMe first.</p>
+      <p>Join the GroupMe for updates.</p>
       <a href={groupMe} target="_blank" rel="noopener noreferrer">Join the GroupMe</a>
     </div>
   );

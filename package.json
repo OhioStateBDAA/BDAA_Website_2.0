@@ -11,6 +11,7 @@
     "lint": "eslint . --max-warnings=0",
     "test:security": "node --test tests/api-surface.test.mjs",
     "test:events": "node --test tests/events.test.mjs",
+    "test:calendar": "node --test tests/calendar.test.mjs",
     "test:mascot": "node --test tests/mascot.test.mjs"
   },
   "dependencies": {

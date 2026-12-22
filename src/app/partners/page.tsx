@@ -103,7 +103,7 @@ export default function PartnersPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="page-partners  w-full max-w-full overflow-x-clip min-h-screen w-full bg-bd-background">
-      <PageHero title="Partner with BDAA" text="Give a tech talk, bring a dataset, sponsor Data I/O, or just come meet students who already work with data.">
+      <PageHero title="Partner with BDAA" text="Give a tech talk, provide a dataset, sponsor Data I/O or meet our members.">
         <a href="#sponsorship-application">Get in touch</a>
       </PageHero>
 

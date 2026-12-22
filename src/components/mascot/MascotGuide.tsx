@@ -12,8 +12,8 @@ const highlights = [
   {
     tag: '01 / THE HACKATHON',
     title: 'Data I/O',
-    heading: 'Hackathons',
-    description: 'Collaborate on real-world data challenges and build innovative solutions over intensive weekends. Work with teammates to solve problems using analytics tools and present your findings to judges.',
+    heading: 'Data I/O',
+    description: 'Our annual one-day hackathon. Teams of up to four analyze a real dataset and present their findings to judges.',
     image: '/img/events/dataio.JPG',
     alt: 'BDAA Data I/O hackathon',
     link: '/data-io',

@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
-import { Navbar } from '@/components/layout/Navbar';
 import { PageHero } from '@/components/layout/PageHero';
 import styles from './about.module.css';
+import { Faq } from './Faq';
 import { TeamGrid } from '@/components/team/TeamGrid';
 import { TeamMemberModal } from '@/components/team/TeamMemberModal';
 import { Dropdown } from '@/components/ui/Dropdown';
@@ -47,62 +47,19 @@ export default function AboutPage() {
     setSelectedMember(null);
   };
 
-  // Show loading state
-  if (loading) {
-    return (
-      <main id="main-content" tabIndex={-1} className="page-about min-h-screen w-full w-full max-w-full overflow-hidden     bg-bd-background">
-        <Navbar />
-        <Section padding="lg" background="default">
-          <Container>
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-black mb-6">
-                About BDAA
-              </h1>
-              <div className="text-lg text-black">Loading officer data...</div>
-            </div>
-          </Container>
-        </Section>
-      </main>
-    );
-  }
-
-  // Show error state
-  if (error) {
-    return (
-      <main id="main-content" tabIndex={-1} className="page-about min-h-screen w-full bg-bd-background">
-        <Navbar />
-        <Section padding="lg" background="default">
-          <Container>
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-black mb-6">
-                About BDAA
-              </h1>
-              <div className="text-lg text-red-600">
-                Error loading officer data: {error}
-              </div>
-            </div>
-          </Container>
-        </Section>
-      </main>
-    );
-  }
-
-  // Don't render if no selectedBoard yet
-  if (!selectedBoard) {
-    return null;
-  }
-
   return (
     <main id="main-content" tabIndex={-1} className="page-about min-h-screen w-full bg-bd-background">
-      <PageHero title="Who we are" text="The Big Data and Analytics Association helps Ohio State students learn data by doing it, then helps them get where they want to go." />
+      <PageHero title="Who we are" text="The Big Data and Analytics Association is a student organization at Ohio State. We help students learn data analytics through workshops, projects and events." />
       <Container>
         <dl className={styles.offers}>
-          <div><dt>Workshops</dt><dd>Hands-on training with the tools people really use.</dd></div>
-          <div><dt>Projects</dt><dd>A semester building something with real data.</dd></div>
-          <div><dt>Networking</dt><dd>Tech talks and time with people in the industry.</dd></div>
-          <div><dt>Career help</dt><dd>Resume reviews, headshots and people who’ve been there.</dd></div>
+          <div><dt>Workshops</dt><dd>Hands-on sessions with common data tools.</dd></div>
+          <div><dt>Projects</dt><dd>Semester-long projects in four tracks.</dd></div>
+          <div><dt>Networking</dt><dd>Tech talks and events with industry professionals.</dd></div>
+          <div><dt>Career help</dt><dd>Resume reviews and professional headshots.</dd></div>
         </dl>
       </Container>
+
+      <Faq />
 
       {/* Team Section */}
       <Section padding="lg" background="default">
@@ -120,21 +77,23 @@ export default function AboutPage() {
               </div>
               
               {/* Year Selection Dropdown */}
-              <div className="w-full md:w-48">
+              {selectedBoard && <div className="w-full md:w-48">
                 <Dropdown
                   options={dropdownOptions}
                   value={`${selectedBoard.semester}${selectedBoard.year}`}
                   onChange={handleBoardChange}
                   placeholder="Select Year"
                 />
-              </div>
+              </div>}
             </div>
 
             {/* Team Grid */}
-            <TeamGrid 
-              board={selectedBoard} 
+            {loading && <p role="status" className="text-black">Loading the team…</p>}
+            {error && <p role="alert" className="text-black">The team list couldn’t load. Refresh the page to try again.</p>}
+            {selectedBoard && <TeamGrid
+              board={selectedBoard}
               onMemberClick={handleMemberClick}
-            />
+            />}
           </div>
         </Container>
       </Section>

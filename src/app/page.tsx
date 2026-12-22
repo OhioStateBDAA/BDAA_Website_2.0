@@ -5,6 +5,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { PhotoGallerySection } from '@/components/sections/PhotoGallerySection';
 import { SocialFeedSection } from '@/components/sections/SocialFeedSection';
 import { SponsorsCarousel } from '@/components/sections/SponsorsCarousel';
+import { UpcomingSection } from '@/components/sections/UpcomingSection';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
     <main id="main-content" tabIndex={-1} className="page-home min-h-screen w-full max-w-full overflow-x-clip bg-white">
       <Navbar />
       <HeroSection />
+      <UpcomingSection />
       <SponsorsCarousel />
       <ActivitiesSection />
       <PhotoGallerySection />
