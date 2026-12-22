@@ -14,6 +14,7 @@ const columns = [
       { label: 'About us', href: '/about' },
       { label: 'Project series', href: '/projects' },
       { label: 'Events', href: '/events' },
+      { label: 'Data I/O', href: '/data-io' },
       { label: 'Blog', href: '/blog' },
     ],
   },
@@ -52,7 +53,7 @@ export function Footer({ currentYear }: FooterProps) {
 
             {/* SECTION HEADING */}
             <div className="mb-7 text-center">
-              <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-[#A3191F]" />
+              <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-[#B3132B]" />
 
               <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
                 Let&apos;s stay connected.
@@ -64,12 +65,12 @@ export function Footer({ currentYear }: FooterProps) {
             </div>
 
             {/* FOUR HORIZONTAL CARDS */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={`grid grid-cols-1 gap-3 md:grid-cols-3 ${newsletterUrl ? 'lg:grid-cols-4' : ''}`}>
 
               {/* GROUPME */}
               <Link
                 href={socialLinks.groupMe}
-                className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/[0.07] bg-[#F1E8E1]/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A3191F]/30 hover:shadow-lg"
+                className="group flex min-h-[150px] flex-col justify-between rounded-xl border border-black/[0.07] bg-[#EEF1F7]/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B3132B]/30 hover:shadow-lg"
               >
                 <div>
                   <h3 className="mb-2 text-lg font-semibold tracking-tight">
@@ -83,13 +84,13 @@ export function Footer({ currentYear }: FooterProps) {
                   </p>
                 </div>
 
-                <ArrowRight className="mt-3 h-5 w-5 self-end text-[#A3191F] transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="mt-3 h-5 w-5 self-end text-[#B3132B] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               {/* PARTNERS */}
               <Link
                 href="/partners#sponsorship-application"
-                className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A3191F]/30 hover:shadow-lg"
+                className="group flex min-h-[150px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B3132B]/30 hover:shadow-lg"
               >
                 <div>
                   <h3 className="mb-2 text-lg font-semibold tracking-tight">
@@ -100,13 +101,13 @@ export function Footer({ currentYear }: FooterProps) {
                   </p>
                 </div>
 
-                <ArrowRight className="h-5 w-5 self-end text-[#A3191F] transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 self-end text-[#B3132B] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               {/* EVENTS */}
               <Link
                 href="/events"
-                className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A3191F]/30 hover:shadow-lg"
+                className="group flex min-h-[150px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B3132B]/30 hover:shadow-lg"
               >
                 <div>
                   <h3 className="mb-2 text-lg font-semibold tracking-tight">
@@ -117,36 +118,19 @@ export function Footer({ currentYear }: FooterProps) {
                   </p>
                 </div>
 
-                <ArrowRight className="h-5 w-5 self-end text-[#A3191F] transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 self-end text-[#B3132B] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
-              {/* NEWSLETTER */}
-              <div className="flex min-h-[190px] flex-col rounded-xl border border-black/[0.07] bg-[#F5F5F5]/80 p-5">
-                <h3 className="mb-2 text-lg font-semibold tracking-tight">
-                  Subscribe to newsletter
-                </h3>
-
-                {newsletterUrl ? (
-                  <a
-                    href={newsletterUrl}
-                    className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#A3191F] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#861B21]"
-                  >
-                    Sign up for the newsletter
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <p className="text-[13px] leading-relaxed text-gray-600">
-                    Newsletter signup is temporarily unavailable.{' '}
-                    <a
-                      href={socialLinks.groupMe}
-                      className="font-semibold underline underline-offset-4 hover:text-[#A3191F]"
-                    >
-                      Join GroupMe for updates
-                    </a>
-                    .
-                  </p>
-                )}
-              </div>
+              {/* NEWSLETTER: shown once NEXT_PUBLIC_NEWSLETTER_URL is set */}
+              {newsletterUrl && (
+                <Link
+                  href={newsletterUrl}
+                  className="group flex min-h-[150px] flex-col justify-between rounded-xl border border-black/[0.07] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B3132B]/30 hover:shadow-lg"
+                >
+                  <h3 className="text-lg font-semibold tracking-tight">Get the newsletter</h3>
+                  <ArrowRight className="h-5 w-5 self-end text-[#B3132B] transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              )}
 
             </div>
           </div>
@@ -173,7 +157,7 @@ export function Footer({ currentYear }: FooterProps) {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="inline-block py-1.5 text-sm text-gray-600 transition-colors duration-200 hover:text-[#A3191F]"
+                        className="inline-block py-1.5 text-sm text-gray-600 transition-colors duration-200 hover:text-[#B3132B]"
                       >
                         {link.label}
                       </Link>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { Courier_Prime } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 
@@ -12,10 +12,10 @@ const geistSans = Geist({
 
 
 
-const courierPrime = Courier_Prime({
+const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "700"],
+  weight: ["700", "800"],
   display: "swap",
 });
 
@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${courierPrime.variable} antialiased`}
+        className={`${geistSans.variable} ${archivo.variable} antialiased`}
       >
         {children}
         <Footer currentYear={new Date().getFullYear()} />

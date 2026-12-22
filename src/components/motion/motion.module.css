@@ -1,0 +1,4 @@
+.strip { overflow: hidden; }
+.belt { display: flex; width: max-content; will-change: transform; }
+.group { display: flex; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } }

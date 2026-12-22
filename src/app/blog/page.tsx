@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { Navbar } from '@/components/layout/Navbar';
+import { PageHero } from '@/components/layout/PageHero';
 
 
 // Type definitions
@@ -191,16 +191,9 @@ export default async function BlogPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="page-blog  w-full max-w-full overflow-hidden    min-h-screen bg-bd-background">
-            <Navbar />
-      
-      <div className="site-container max-w-[1280px] mx-auto py-12">
-        <h1 className="font-display text-4xl font-bold text-center mb-5 text-gray-800">
-          BDAA&apos;s Medium Blog
-        </h1>
-        <p className="text-base leading-relaxed max-w-2xl mx-auto text-center mb-12 text-gray-600">
-         Find tips and insights about the project series, recent BDAA events, and our initatives.
-        </p>
-        
+      <PageHero title="From the blog" text="Tips, project series write-ups and event recaps, written by BDAA members." />
+
+      <div className="site-container max-w-[1280px] mx-auto pb-16">
         {posts.length > 0 ? (
           <div className="max-w-6xl mx-auto grid gap-6 md:gap-8 lg:grid-cols-2">
             {posts.map((post, index) => (
@@ -220,7 +213,7 @@ export default async function BlogPage() {
               href={`https://medium.com/@${MEDIUM_USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center px-6 py-3 bg-[var(--highlight)] font-semibold text-white rounded-lg hover:opacity-90 transition-colors"
             >
               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>

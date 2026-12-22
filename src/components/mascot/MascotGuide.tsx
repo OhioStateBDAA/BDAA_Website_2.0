@@ -16,8 +16,8 @@ const highlights = [
     description: 'Collaborate on real-world data challenges and build innovative solutions over intensive weekends. Work with teammates to solve problems using analytics tools and present your findings to judges.',
     image: '/img/events/dataio.JPG',
     alt: 'BDAA Data I/O hackathon',
-    link: '/events',
-    action: 'Join Event',
+    link: '/data-io',
+    action: 'See Data I/O',
     cue: 'About Data I/O',
   },
   {

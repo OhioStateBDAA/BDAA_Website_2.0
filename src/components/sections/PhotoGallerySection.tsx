@@ -1,33 +1,61 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Container } from '../layout/Container';
-import { Section } from '../layout/Section';
-import styles from './HomeEditorial.module.css';
+import styles from './home.module.css';
 
-const photos = [
-  { src: '/img/gallery/photo-1.jpg', width: 3612, height: 5418, alt: 'BDAA executive board together on campus' },
-  { src: '/img/gallery/photo-2.jpg', width: 4671, height: 3114, alt: 'BDAA executive board group photo' },
-  { src: '/img/gallery/photo-3.jpg', width: 6000, height: 4000, alt: 'BDAA at the involvement fair' },
-  { src: '/img/gallery/photo-4.jpg', width: 6000, height: 4000, alt: 'Bank of America tech talk at BDAA' },
-  { src: '/img/gallery/photo-5.jpg', width: 5712, height: 4284, alt: 'BDAA networking event' },
-  { src: '/img/gallery/photo-6.jpg', width: 1994, height: 1324, alt: 'BDAA members talking to a Bank of America representative' },
-  { src: '/img/gallery/photo-7.jpg', width: 2048, height: 1365, alt: "BDAA receiving Ohio State's Student Organization Excellence Award" },
-  { src: '/img/gallery/photo-8.jpg', width: 6000, height: 4000, alt: 'Community building activities at BDAA' },
+// Three columns that drift at different speeds while the page scrolls.
+const columns = [
+  { drift: -70, photos: [
+    { src: '/img/gallery/photo-1.jpg', width: 3612, height: 5418, alt: 'BDAA officers together on campus' },
+    { src: '/img/gallery/photo-2.jpg', width: 4671, height: 3114, alt: 'BDAA officers goofing around in a group photo' },
+  ] },
+  { drift: 70, photos: [
+    { src: '/img/gallery/photo-3.jpg', width: 6000, height: 4000, alt: 'BDAA members working together' },
+    { src: '/img/gallery/photo-4.jpg', width: 6000, height: 4000, alt: 'Members after the Bank of America tech talk' },
+    { src: '/img/gallery/photo-5.jpg', width: 5712, height: 4284, alt: 'Members around a table of food at an event' },
+  ] },
+  { drift: -120, photos: [
+    { src: '/img/gallery/photo-6.jpg', width: 1994, height: 1324, alt: 'A member talking with a Bank of America representative' },
+    { src: '/img/gallery/photo-7.jpg', width: 2048, height: 1365, alt: "BDAA receiving Ohio State's Student Organization Excellence Award" },
+    { src: '/img/gallery/photo-8.jpg', width: 6000, height: 4000, alt: 'The BDAA table at the involvement fair' },
+  ] },
 ];
 
 export function PhotoGallerySection() {
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = grid.current;
+    const wide = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    if (!element) return;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      const box = element.getBoundingClientRect();
+      const progress = Math.max(-1, Math.min(1, (box.top + box.height / 2 - innerHeight / 2) / innerHeight));
+      Array.from(element.children).forEach((column, i) => {
+        (column as HTMLElement).style.transform = wide.matches ? `translate3d(0,${progress * columns[i].drift}px,0)` : '';
+      });
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(place); };
+    queue();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+  }, []);
   return (
-    <Section padding="lg" className={styles.gallerySection} id="photo-gallery"><Container>
-      <div className={styles.gallery}>
-        <div className={styles.galleryHeading}>
-          <h2>Photo Gallery</h2>
-          <span aria-hidden="true" />
+    <section className={styles.gallery} id="photo-gallery">
+      <Container>
+        <h2 className={styles.title}>This is what it looks like</h2>
+        <div ref={grid} className={styles.columns}>
+          {columns.map((column, i) => (
+            <div key={i}>
+              {column.photos.map(photo => <Image key={photo.src} {...photo} alt={photo.alt} sizes="(max-width: 767px) 92vw, 400px" />)}
+            </div>
+          ))}
         </div>
-        <div className={styles.photos}>
-          {photos.map(photo => <figure key={photo.src} className={styles.photo}>
-            <div className={styles.photoImage}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 479px) 90vw, (max-width: 767px) 45vw, (max-width: 1279px) 30vw, 390px" /></div>
-          </figure>)}
-        </div>
-      </div>
-    </Container></Section>
+      </Container>
+    </section>
   );
 }

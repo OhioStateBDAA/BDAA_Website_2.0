@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { FormEvent } from 'react';
 import styles from './data-io.module.css';
 
@@ -32,7 +32,22 @@ function check(step: number, a: Answers): Errors {
   return errors;
 }
 
-export function SignupForm() {
+const noSubscribe = () => () => {};
+
+/** Visitors see a short notice. The working prototype only opens with ?preview=1. */
+export function SignupForm({ groupMe }: { groupMe: string }) {
+  const preview = useSyncExternalStore(noSubscribe, () => new URLSearchParams(window.location.search).has('preview'), () => false);
+  if (preview) return <PrototypeForm />;
+  return (
+    <div className={styles.closed}>
+      <h2>Signups open soon</h2>
+      <p>We’ll post the link in the GroupMe first.</p>
+      <a href={groupMe} target="_blank" rel="noopener noreferrer">Join the GroupMe</a>
+    </div>
+  );
+}
+
+function PrototypeForm() {
   const [answers, setAnswers] = useState(empty);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
@@ -81,7 +96,7 @@ export function SignupForm() {
   );
 
   if (done) return (
-    <section className={styles.form} id="signup">
+    <section className={styles.form}>
       <h2 ref={heading} tabIndex={-1}>That&apos;s the whole signup</h2>
       <p>This is a prototype, so {answers.name.trim().split(' ')[0]} isn&apos;t registered and nothing was saved. In the real version, a confirmation email would go to {answers.email.trim()}.</p>
       <div className={styles.buttons}>
@@ -97,7 +112,8 @@ export function SignupForm() {
   ];
 
   return (
-    <form ref={form} className={styles.form} id="signup" onSubmit={submit} noValidate>
+    <form ref={form} className={styles.form} onSubmit={submit} noValidate>
+      <p className={styles.prototype}>Prototype for the E-Board. Nothing you enter is saved or sent.</p>
       <div className={styles.progress} aria-hidden="true">{steps.map((s, i) => <span key={s} data-on={i <= step} />)}</div>
       <p className={styles.count}>Step {step + 1} of {steps.length}</p>
       <h2 ref={heading} tabIndex={-1}>{steps[step]}</h2>
