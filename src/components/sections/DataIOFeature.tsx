@@ -10,7 +10,7 @@ export function DataIOFeature() {
     <section aria-labelledby="data-io-title" id="data-io">
       <Container>
         <div className={styles.feature}>
-          <div className={styles.runway} id="mascot-crossing">
+          <div className={styles.runway} id="mascot-crossing" data-mascot-lane>
             <div className={styles.dock} id="mascot-dock"><MascotGuide /></div>
           </div>
           <div className={styles.featureCard}>

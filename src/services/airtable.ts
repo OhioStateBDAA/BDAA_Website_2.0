@@ -110,6 +110,7 @@ export async function fetchOfficersFromAirtable(): Promise<YearBoard[]> {
         minor: getFieldValue(fields, OFFICER_FIELD_MAP.minor) as string || 'N/A',
         work_experience: getFieldValue(fields, OFFICER_FIELD_MAP.workExperience) as string || '',
         fun_fact: getFieldValue(fields, OFFICER_FIELD_MAP.funFact) as string || '',
+        bio: getFieldValue(fields, OFFICER_FIELD_MAP.bio) as string || '',
         email: getFieldValue(fields, OFFICER_FIELD_MAP.email) as string || '',
       };
 

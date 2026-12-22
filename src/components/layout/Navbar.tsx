@@ -2,7 +2,6 @@
 
 import React, { useId, useRef, useState } from 'react';
 import { Container } from './Container';
-import { Button } from '../ui/Button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -11,9 +10,10 @@ import { socialLinks } from '../../data/socialLinks';
 
 const links = [
   { href: '/about', label: 'About Us' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/events', label: 'Events' },
   { href: '/partners', label: 'Partners' },
   { href: '/blog', label: 'Blog' },
-  { href: '/events', label: 'All Events' },
 ];
 
 const JOIN_URL = socialLinks.groupMe;
@@ -53,7 +53,7 @@ export function Navbar() {
         </Link>
 
         <div className="navbar-links">
-          {links.slice(0, 3).map(link => (
+          {links.map(link => (
             <Link key={link.href} href={link.href} className="hover:underline" aria-current={pathname === link.href ? 'page' : undefined}>
               {link.label}
             </Link>
@@ -64,17 +64,10 @@ export function Navbar() {
             href={JOIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-[var(--highlight)] px-5 font-bold text-[var(--highlight)] transition-colors hover:bg-[var(--highlight)] hover:text-white"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--highlight)] px-5 font-bold text-white transition-colors hover:bg-[#861B21]"
           >
             Join BDAA
           </a>
-          <Button
-            label="All Events"
-            color="var(--highlight)"
-            showArrow={false}
-            className="hero-button min-w-[100px] max-h-[50px]"
-            href="/events"
-          />
         </div>
 
         <button

@@ -55,6 +55,8 @@ export interface TeamMember {
   minor: string;
   work_experience: string;
   fun_fact: string;
+  /** Longer write-up, 2-4 sentences. Optional: falls back to work and fun fact. */
+  bio?: string;
   email: string;
   pronouns?: string;
 }

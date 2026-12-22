@@ -127,8 +127,8 @@ export default function EventsPage() {
           <section className={styles.weekly} id="weekly">
             <h2>Weekly meetings</h2>
             <div>
-              <article><h3>General meeting</h3>Every {regularMeetings.general.day}</article>
-              <article><h3>Project meeting</h3>Every {regularMeetings.projectSeries.day}</article>
+              <article><h3>General meeting</h3>{regularMeetings.general.day}s at {regularMeetings.general.time}</article>
+              <article><h3>Project meeting</h3>{regularMeetings.projectSeries.day}s at {regularMeetings.projectSeries.time}</article>
             </div>
           </section>
           <section className={styles.schedule}>

@@ -447,9 +447,11 @@ footer h2 { font-size: clamp(28px,3vw,36px); line-height: 1.25; }
 .ribbon-track {
   animation: ribbon-scroll 80s linear infinite;
 }
-.ribbon:hover .ribbon-track {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
   .ribbon-track { animation: none; }
+}
+
+/* Five links need tighter spacing on small laptops and tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navbar-links { gap: 16px; }
 }
