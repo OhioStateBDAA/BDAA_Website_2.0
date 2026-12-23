@@ -12,30 +12,15 @@
 .tabs button:hover { color: #000; }
 .tabs button[aria-selected=true] { color: var(--highlight); box-shadow: inset 0 -4px var(--highlight); }
 
-.intro { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(32px,6vw,90px); padding: clamp(56px,7vw,96px) 0 24px; }
-.intro h2 { font-size: clamp(34px,4.4vw,60px); line-height: 1.02; letter-spacing: -.035em; color: #000; text-wrap: balance; }
-.intro dl { align-self: end; }
-.intro dl div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid #e3e5ea; font-size: 16px; }
-.intro dt { color: #62656d; }
-.intro dd { font-weight: 650; color: #000; }
-
-.path { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(32px,6vw,90px); }
-.sticky { position: sticky; top: max(110px, calc(54vh - 260px)); align-self: start; margin: 8vh 0; }
-.sticky > div { position: relative; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; background: #F3F5FA; }
-.sticky img { object-fit: cover; opacity: 0; transition: opacity .4s; }
-.sticky img[data-on=true] { opacity: 1; }
-.path ol { position: relative; padding: 0 0 6vh 44px; }
-.path ol::before, .line { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #e3e5ea; }
-.line { background: var(--highlight); transform-origin: top; transform: scaleY(0); }
-.path li { position: relative; min-height: 44vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.path li::before { content: ''; position: absolute; left: -44px; top: 50%; width: 17px; height: 17px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid #c9ccd4; transition: .35s; z-index: 1; }
-.path li[data-on=true]::before { border-color: var(--highlight); background: var(--highlight); }
-.path li[data-now=true]::before { box-shadow: 0 0 0 8px #b3132b24; }
-.when { font-size: 16px; font-weight: 650; color: var(--highlight); }
-.path h3 { margin-top: 6px; font: 800 clamp(30px,3.6vw,48px)/1.02 var(--font-display); letter-spacing: -.035em; color: #000; }
-.path li p { margin-top: 14px; font-size: 18px; line-height: 1.55; max-width: 430px; color: #33363c; }
-.path li .handIn { font-size: 16px; background: #F3F5FA; border-radius: 10px; padding: 10px 14px; }
-.handIn strong { color: #000; margin-right: 4px; }
+.panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(32px,6vw,90px); padding: clamp(56px,7vw,96px) 0; }
+.panel h2 { font-size: clamp(32px,3.8vw,52px); line-height: 1.04; letter-spacing: -.035em; color: #000; text-wrap: balance; }
+.panel p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #33363c; max-width: 520px; }
+.panel dl { margin-top: 28px; }
+.panel dl div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid #e3e5ea; font-size: 16px; line-height: 1.45; }
+.panel dt { color: #62656d; }
+.panel dd { font-weight: 650; color: #000; }
+.photo { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #F3F5FA; }
+.photo img { object-fit: cover; }
 
 .gala { position: relative; isolation: isolate; color: #fff; overflow: hidden; background: #B3132B; }
 .gala > img { object-fit: cover; z-index: -2; }
@@ -53,16 +38,10 @@
   .tiles button { min-height: 116px; padding: 16px; }
   .tabs { display: flex; overflow-x: auto; gap: 24px; scrollbar-width: none; }
   .tabs button { flex: none; padding: 16px 0 14px; }
-  .intro { grid-template-columns: minmax(0,1fr); }
-  .intro dl div { grid-template-columns: 130px 1fr; }
-  .path { display: block; }
-  .sticky { top: 58px; margin: 24px 0 0; z-index: 5; padding: 10px 0; background: #fff; }
-  .sticky > div { aspect-ratio: 16 / 9; border-radius: 12px; }
-  .path ol { padding: 6vh 0 4vh 34px; }
-  .path li { min-height: 40vh; }
-  .path li::before { left: -34px; }
+  .panel { grid-template-columns: minmax(0,1fr); padding: 36px 0 48px; gap: 28px; }
+  .panel dl div { grid-template-columns: 110px 1fr; }
+  .photo { order: -1; aspect-ratio: 16 / 10; border-radius: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .sticky img { transition: none; } }
 
 .join { padding: clamp(56px,7vw,100px) 0; }
 .join h2 { font: 800 clamp(34px,4.2vw,56px)/1 var(--font-display); letter-spacing: -.035em; color: #000; }

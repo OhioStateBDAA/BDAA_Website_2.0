@@ -29,7 +29,7 @@ export default function ProjectsPage() {
                 : <>Choose one track on a short application. Spring applications are not open yet. <a href={socialLinks.groupMe} target="_blank" rel="noopener noreferrer">Join the GroupMe</a> for updates.</>}</dd>
             </div>
             <div><dt>Attend</dt><dd>Workshops are {regularMeetings.projectSeries.day}s at {regularMeetings.projectSeries.time} during the semester. Presenting at the gala requires attending the workshops.</dd></div>
-            <div><dt>Experience</dt><dd>All levels can apply. Each track above lists its level and tools.</dd></div>
+            <div><dt>Experience</dt><dd>All levels can apply. Work alone or in a group of up to 3.</dd></div>
           </dl>
         </Container>
       </section>
