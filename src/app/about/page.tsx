@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       <Container>
         <figure className={styles.award}>
-          <div><Image src="/img/2026/leadership-award.jpg" alt="Three BDAA officers holding the award and certificate" fill sizes="(max-width: 899px) 92vw, 640px" /></div>
+          <div><Image src="/img/2026/award-team.jpg" alt="Six BDAA officers holding the 2026 Student Life Leadership Award and certificate" fill sizes="(max-width: 899px) 92vw, 640px" /></div>
           <figcaption>
             <h2>Outstanding Student Organization Program Award</h2>
             <p>Presented to BDAA by Ohio State’s Office of Student Life at the 2026 Leadership Awards.</p>
