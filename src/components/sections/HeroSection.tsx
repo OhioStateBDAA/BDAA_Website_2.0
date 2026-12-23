@@ -18,7 +18,7 @@ const photos = [
   { src: '/img/2026/gala-winners.jpg', alt: 'Spring 2026 Research Gala winners' },
   { src: '/img/2026/data-io-team.jpg', alt: 'A team working on laptops at Data I/O' },
   { src: guysImage, alt: 'BDAA officers at a campus gathering' },
-  { src: '/img/2026/leadership-award.jpg', alt: 'BDAA officers with an Ohio State Student Life Leadership Award' },
+  { src: '/img/2026/award-team.jpg', alt: 'BDAA officers with an Ohio State Student Life Leadership Award' },
   { src: girlsImage, alt: 'BDAA officers at an organization event' },
   { src: fairImage, alt: 'The BDAA table at the involvement fair' },
 ];

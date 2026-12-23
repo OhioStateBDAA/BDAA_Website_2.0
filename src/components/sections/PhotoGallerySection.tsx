@@ -12,7 +12,7 @@ const columns = [
     { src: '/img/2026/data-io-members.jpg', width: 1000, height: 1500, alt: 'Two students smiling at their laptops at Data I/O' },
   ] },
   { drift: 40, photos: [
-    { src: '/img/2026/leadership-award.jpg', width: 1800, height: 1200, alt: 'BDAA officers with the 2026 Outstanding Student Organization Program Award' },
+    { src: '/img/2026/award-team.jpg', width: 1800, height: 1200, alt: 'BDAA officers with the 2026 Outstanding Student Organization Program Award' },
     { src: '/img/2026/guest-speaker.jpg', width: 1800, height: 879, alt: 'Members with a guest speaker after a meeting' },
     { src: '/img/2026/gala-visitors.jpg', width: 1500, height: 1010, alt: 'Visitors reading project posters at the Research Gala' },
   ] },
