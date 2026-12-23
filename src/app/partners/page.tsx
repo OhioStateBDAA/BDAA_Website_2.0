@@ -28,13 +28,13 @@ const eventImages: EventImage[] = [
     id: 1,
     title: "Data I/O",
     description: "Our annual one-day hackathon. The 2026 event had more than 270 registrations and 45 projects.",
-    imageUrl: "/img/events/dataio.JPG"
+    imageUrl: "/img/2026/data-io-kickoff.jpg"
   },
   {
     id: 2,
     title: "Research Gala",
     description: "Members present their semester projects to industry professionals.",
-    imageUrl: "/img/events/gala.JPG"
+    imageUrl: "/img/2026/gala-floor.jpg"
   },
   {
     id: 3,

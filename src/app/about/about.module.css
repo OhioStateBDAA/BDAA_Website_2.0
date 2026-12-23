@@ -22,3 +22,10 @@
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; font-weight: 500; color: var(--highlight); }
 .faq details[open] summary::after { content: '\2212'; }
+
+.award { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: clamp(28px,5vw,72px); padding: clamp(24px,3vw,48px) 0; }
+.award > div { position: relative; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; }
+.award img { object-fit: cover; }
+.award h2 { font: 800 clamp(28px,3.2vw,44px)/1.05 var(--font-display); letter-spacing: -.03em; color: #000; text-wrap: balance; }
+.award p { margin-top: 16px; font-size: 18px; line-height: 1.5; color: #33363c; max-width: 420px; }
+@media (max-width: 899px) { .award { grid-template-columns: minmax(0,1fr); gap: 20px; } }

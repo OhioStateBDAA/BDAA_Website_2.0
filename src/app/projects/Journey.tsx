@@ -2,19 +2,22 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { TrackScene } from '@/components/motion/TrackScene';
-import { tracks } from '@/data/tracks';
+import { tracks, workshopPhotos } from '@/data/tracks';
 import styles from './projects.module.css';
 
 export function Journey() {
   const [selected, setSelected] = useState(0);
   const [step, setStep] = useState(0);
-  const [beat, setBeat] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLSpanElement>(null);
   const track = tracks[selected];
+  // Workshops first, then the track's own Research Gala photo for the last steps.
+  const photos = [...workshopPhotos, track.photo];
+  const shown = step < 2 ? 0 : step < track.steps.length - 1 ? 1 : 2;
 
   // Links such as /projects#machine-learning open that track.
   useEffect(() => {
@@ -49,13 +52,6 @@ export function Journey() {
     return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); };
   }, [selected]);
 
-  // The four previews at the top play on their own until you scroll past them.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = setInterval(() => { if ((top.current?.getBoundingClientRect().top ?? 0) > 0) setBeat(value => value + 1); }, 2400);
-    return () => clearInterval(timer);
-  }, []);
-
   const choose = (index: number, jump = false) => {
     setSelected(index);
     setStep(0);
@@ -78,9 +74,8 @@ export function Journey() {
       <div className={styles.tiles}>
         {tracks.map((item, i) => (
           <button key={item.id} type="button" onClick={() => choose(i, true)}>
-            <TrackScene track={item.id} scene={(beat + i) % 4} />
             <strong>{item.name}</strong>
-            <span>{item.short}</span>
+            <ArrowRight aria-hidden="true" />
           </button>
         ))}
       </div>
@@ -105,10 +100,15 @@ export function Journey() {
               {track.team && <div><dt>Who you work with</dt><dd>{track.team}</dd></div>}
               <div><dt>What you use</dt><dd>{track.tools}</dd></div>
               <div><dt>What you leave with</dt><dd>{track.finish}</dd></div>
+              {track.example && <div><dt>Past project</dt><dd>{track.example}</dd></div>}
             </dl>
           </div>
           <div className={styles.path}>
-            <div className={styles.sticky}><TrackScene track={track.id} scene={track.steps[step].scene} /></div>
+            <div className={styles.sticky}>
+              <div>
+                {photos.map((photo, i) => <Image key={photo.src} src={photo.src} alt={i === shown ? photo.alt : ''} fill sizes="(max-width: 899px) 92vw, 620px" data-on={i === shown} />)}
+              </div>
+            </div>
             <ol ref={list} key={track.id}>
               <span ref={line} className={styles.line} aria-hidden="true" />
               {track.steps.map((item, i) => (
@@ -121,7 +121,6 @@ export function Journey() {
               ))}
             </ol>
           </div>
-          <p className={styles.source}>Based on the Fall 2026 workshops. The plan changes a little each semester.</p>
         </section>
       </Container>
     </div>
