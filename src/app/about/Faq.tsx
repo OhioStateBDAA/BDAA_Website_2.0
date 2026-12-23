@@ -23,7 +23,7 @@ export function Faq() {
       <section className={styles.faq} id="faq">
         <div>
           <h2>FAQ</h2>
-          <p>Have another question? Email <a href="mailto:info@bdaa-osu.edu">info@bdaa-osu.edu</a>.</p>
+          <p>Have another question? Email <a href="mailto:ohiostatebdaa@gmail.com">ohiostatebdaa@gmail.com</a>.</p>
         </div>
         <div>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>

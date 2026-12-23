@@ -30,10 +30,10 @@ export function Footer({ currentYear }: FooterProps) {
 
             {/* EMAIL */}
             <a
-              href="mailto:info@bdaa-osu.edu"
+              href="mailto:ohiostatebdaa@gmail.com"
               className="mb-6 text-sm text-gray-500 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-[#B83E38]"
             >
-              info@bdaa-osu.edu
+              ohiostatebdaa@gmail.com
             </a>
 
             {/* HORIZONTAL LINKS */}

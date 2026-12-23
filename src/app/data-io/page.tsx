@@ -137,7 +137,7 @@ export default async function DataIOPage() {
         <Container>
           <h2>Sponsor Data I/O</h2>
           <p>Sponsors can provide a challenge, mentor teams, judge projects and meet students. The 2027 sponsors will be listed here.</p>
-          <a href="mailto:info@bdaa-osu.edu?subject=Data%20I%2FO%202027%20sponsorship">Contact us about sponsoring</a>
+          <a href="mailto:ohiostatebdaa@gmail.com?subject=Data%20I%2FO%202027%20sponsorship">Contact us about sponsoring</a>
         </Container>
       </section>
 

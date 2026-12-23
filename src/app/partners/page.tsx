@@ -94,7 +94,7 @@ export default function PartnersPage() {
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
-      setSubmitMessage('Sorry, there was an error submitting your application. Your entries are saved in the form. Please try again or email info@bdaa-osu.edu.');
+      setSubmitMessage('Sorry, there was an error submitting your application. Your entries are saved in the form. Please try again or email ohiostatebdaa@gmail.com.');
     } finally {
       setIsSubmitting(false);
 
@@ -156,7 +156,7 @@ export default function PartnersPage() {
 
             {!emailConfigured && (
               <p className="text-center">
-                <a className="inline-flex min-h-[54px] items-center rounded-xl bg-[var(--highlight)] px-7 text-[17px] font-semibold text-white" href="mailto:info@bdaa-osu.edu?subject=Partnering%20with%20BDAA">Email info@bdaa-osu.edu</a>
+                <a className="inline-flex min-h-[54px] items-center rounded-xl bg-[var(--highlight)] px-7 text-[17px] font-semibold text-white" href="mailto:ohiostatebdaa@gmail.com?subject=Partnering%20with%20BDAA">Email ohiostatebdaa@gmail.com</a>
               </p>
             )}
             {emailConfigured && <form onSubmit={handleSubmit} className="surface-card bg-[var(--background-white)] text-black p-8 rounded-xl border border-[var(--border-black)]">
