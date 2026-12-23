@@ -8,17 +8,17 @@ import styles from './home.module.css';
 // Three columns that drift at different speeds while the page scrolls.
 const columns = [
   { drift: -40, photos: [
-    { src: '/img/gallery/photo-1.jpg', width: 3612, height: 5418, alt: 'BDAA officers together on campus' },
-    { src: '/img/gallery/photo-2.jpg', width: 4671, height: 3114, alt: 'BDAA officers in a group photo' },
+    { src: '/img/2026/gala-winners.jpg', width: 1800, height: 1200, alt: 'Spring 2026 Research Gala winners holding their certificates' },
+    { src: '/img/2026/data-io-members.jpg', width: 1000, height: 1500, alt: 'Two students smiling at their laptops at Data I/O' },
   ] },
   { drift: 40, photos: [
-    { src: '/img/gallery/photo-3.jpg', width: 6000, height: 4000, alt: 'BDAA members working together' },
-    { src: '/img/gallery/photo-4.jpg', width: 6000, height: 4000, alt: 'Members after the Bank of America tech talk' },
-    { src: '/img/gallery/photo-5.jpg', width: 5712, height: 4284, alt: 'Members around a table of food at an event' },
+    { src: '/img/2026/leadership-award.jpg', width: 1800, height: 1200, alt: 'BDAA officers with the 2026 Outstanding Student Organization Program Award' },
+    { src: '/img/2026/guest-speaker.jpg', width: 1800, height: 879, alt: 'Members with a guest speaker after a meeting' },
+    { src: '/img/2026/gala-visitors.jpg', width: 1500, height: 1010, alt: 'Visitors reading project posters at the Research Gala' },
   ] },
   { drift: -70, photos: [
-    { src: '/img/gallery/photo-6.jpg', width: 1994, height: 1324, alt: 'A member talking with a Bank of America representative' },
-    { src: '/img/gallery/photo-7.jpg', width: 2048, height: 1365, alt: "BDAA receiving Ohio State's Student Organization Excellence Award" },
+    { src: '/img/2026/general-meeting.jpg', width: 1800, height: 871, alt: 'A full room at a general meeting' },
+    { src: '/img/2026/social.jpg', width: 1800, height: 864, alt: 'Members getting ice cream together' },
     { src: '/img/gallery/photo-8.jpg', width: 6000, height: 4000, alt: 'The BDAA table at the involvement fair' },
   ] },
 ];

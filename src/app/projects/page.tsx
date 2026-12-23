@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen overflow-x-clip bg-white">
-      <PageHero title="Project series" text="Four semester-long tracks. Learn in weekly workshops, build a project with help from TAs and present it at the Research Gala." />
+      <PageHero still title="Project series" text="Four semester-long tracks. Learn in weekly workshops, build a project with help from TAs and present it at the Research Gala." />
       <Journey />
       <section className={styles.join} id="join">
         <Container>
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
         </Container>
       </section>
       <section className={styles.gala}>
-        <Image src="/img/activities/project-series.jpg" alt="Students presenting project posters at the Research Gala" fill sizes="100vw" />
+        <Image src="/img/2026/gala-winners.jpg" alt="The spring 2026 Research Gala winners holding their certificates" fill sizes="100vw" />
         <Container>
           <div>
             <h2>Research Gala</h2>

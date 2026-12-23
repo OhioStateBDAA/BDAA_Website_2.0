@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { PageHero } from '@/components/layout/PageHero';
@@ -57,6 +58,16 @@ export default function AboutPage() {
           <div><dt>Networking</dt><dd>Tech talks and events with industry professionals.</dd></div>
           <div><dt>Career help</dt><dd>Resume reviews and professional headshots.</dd></div>
         </dl>
+      </Container>
+
+      <Container>
+        <figure className={styles.award}>
+          <div><Image src="/img/2026/leadership-award.jpg" alt="Three BDAA officers holding the award and certificate" fill sizes="(max-width: 899px) 92vw, 640px" /></div>
+          <figcaption>
+            <h2>Outstanding Student Organization Program Award</h2>
+            <p>Presented to BDAA by Ohio State’s Office of Student Life at the 2026 Leadership Awards.</p>
+          </figcaption>
+        </figure>
       </Container>
 
       <Faq />

@@ -8,11 +8,11 @@ import styles from './home.module.css';
 
 // A short menu. The details live on each linked page.
 const activities = [
-  { title: 'Project series', text: 'Choose a track and build a data project over a semester.', href: '/projects', image: '/img/gallery/photo-3.jpg' },
-  { title: 'Data I/O', text: 'Our annual one-day hackathon, for teams of one to four.', href: '/data-io', image: '/img/activities/hackathons.jpg' },
+  { title: 'Project series', text: 'Choose a track and build a data project over a semester.', href: '/projects', image: '/img/2026/workshop.jpg' },
+  { title: 'Data I/O', text: 'Our annual one-day hackathon, for teams of one to four.', href: '/data-io', image: '/img/2026/data-io-team.jpg' },
   { title: 'Tech talks', text: 'Hear from professionals working in data and ask questions.', href: '/events', image: '/img/activities/tech-talks.jpg' },
   { title: 'Career fair', text: 'Meet companies hiring data and tech students.', href: '/events', image: '/img/activities/career-fair.jpg' },
-  { title: 'Social events', text: 'Food, games and time to meet other members.', href: '/events', image: '/img/activities/social-events.jpg' },
+  { title: 'Social events', text: 'Food, games and time to meet other members.', href: '/events', image: '/img/2026/social.jpg' },
 ];
 
 export function ActivitiesSection() {

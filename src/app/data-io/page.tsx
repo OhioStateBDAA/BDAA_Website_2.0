@@ -90,11 +90,12 @@ export default async function DataIOPage() {
         </Container>
         <MovingStrip speed={60} gap={16} className={styles.photos}>
           {[
-            ['/img/events/dataio.JPG', 'A full room of students working at Data I/O 2025'],
-            ['/img/activities/hackathons.jpg', 'A hand holding a Data I/O sticker'],
+            ['/img/2026/data-io-kickoff.jpg', 'A full room at the start of Data I/O 2026'],
+            ['/img/2026/data-io-team.jpg', 'A team studying a map of campus on their laptops'],
+            ['/img/2026/data-io-winners.jpg', 'Data I/O 2026 winners holding their certificates'],
             ['/img/gallery/photo-3.jpg', 'Three students working around a laptop'],
-            ['/img/gallery/photo-5.jpg', 'Students gathered around tables of food'],
-            ['/img/activities/social-events.jpg', 'Students smiling with laptops open'],
+            ['/img/activities/hackathons.jpg', 'A hand holding a Data I/O sticker'],
+            ['/img/gallery/photo-5.jpg', 'Students getting breakfast before Data I/O 2026'],
           ].map(([src, alt]) => <Image key={src} src={src} alt={alt} width={1200} height={800} sizes="560px" />)}
         </MovingStrip>
       </section>
